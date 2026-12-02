@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IA First · O novo jeito de construir software</title>
+<title>AI First · O novo jeito de construir software</title>
 <meta name="description" content="Como o trabalho de engenharia de software mudou com agentes de IA, e o caminho do nosso time para acelerar essa mudança.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -53,7 +53,7 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 /* hero */
 .hero{background:var(--night);color:var(--paper);padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,112px);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(40px,5.2vw,72px);font-weight:700;max-width:14ch}
+.hero h1{font-size:clamp(38px,4.8vw,66px);font-weight:700;max-width:15ch}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.sub{font-size:clamp(18px,1.6vw,21px);color:var(--soft);margin-top:24px;max-width:46ch}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
@@ -188,6 +188,16 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .clipbox .again{background:none;border:0;color:var(--accent);font:600 13px var(--text);cursor:pointer;padding:0}
 #numeros .clips,#papel .clips{margin-top:28px}
 #papel .clipbox .meta,#numeros .clipbox .meta{background:var(--night)}
+
+/* fechamento */
+.finale{background:radial-gradient(120% 90% at 80% 10%,#2A1A0C 0%,var(--night) 55%);color:var(--paper);padding:clamp(80px,12vw,160px) 0;text-align:left}
+.finale blockquote{margin:12px 0 0;max-width:20ch}
+.finale blockquote p{font:600 clamp(30px,4.2vw,56px)/1.12 var(--display);letter-spacing:-.02em;color:var(--paper)}
+.finale blockquote footer{margin-top:18px;color:var(--soft);font-size:16px;background:none;padding:0}
+.finale-lead{margin-top:40px;font-size:clamp(18px,1.6vw,22px);color:var(--soft);max-width:48ch}
+.finale-big{margin-top:28px;font:700 clamp(48px,8vw,120px)/1 var(--display);letter-spacing:-.03em;color:var(--paper)}
+.finale-big em{font-style:normal;color:var(--accent)}
+.finale .clips{margin-top:36px}
 footer{background:var(--night);color:var(--soft);padding:56px 0;font-size:14px}
 footer h3{font-size:16px;color:var(--paper);margin-bottom:14px}
 footer ol{padding-left:18px;display:grid;gap:6px;max-width:900px}
@@ -203,7 +213,7 @@ footer .fine{margin-top:28px;color:#7a8291}
 
 <nav class="top" aria-label="Navegação principal">
   <div class="wrap">
-    <a class="brand" href="#inicio"><i></i>IA First</a>
+    <a class="brand" href="#inicio"><i></i>AI First</a>
     <div class="links">
       <a href="#numeros">Números</a>
       <a href="#linha">Linha do tempo</a>
@@ -218,19 +228,19 @@ footer .fine{margin-top:28px;color:#7a8291}
 <header class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="kicker">IA First · Engenharia com agentes</p>
-      <h1>O esforço de criar produtos digitais <em>mudou.</em></h1>
-      <p class="sub">Em poucos anos, passamos de escrever cada linha de código a dirigir vários agentes trabalhando ao mesmo tempo. Esta página conta como chegamos aqui e para onde o nosso time vai.</p>
+      <p class="kicker">O esforço de criar produtos digitais mudou.</p>
+      <h1>E se o seu próximo projeto de 6 meses levasse <em>6 semanas?</em></h1>
+      <p class="sub">Em poucos anos, passamos de escrever cada linha de código a dirigir vários agentes trabalhando ao mesmo tempo. Esta página mostra os dados, como chegamos aqui e para onde o nosso time vai.</p>
       <div class="ctas">
         <a class="btn primary" href="#linha">Ver a linha do tempo ↓</a>
         <a class="btn ghost" href="videos/">▶ Assistir os trechos (6 min)</a>
       </div>
     </div>
     <div class="flow">
-      <div class="fig" role="img" aria-label="Fluxo agêntico de uma empresa: a demanda do negócio chega, uma pessoa define o objetivo, um orquestrador divide o trabalho entre agentes de especificação, código, testes e segurança que trabalham em paralelo, uma pessoa revisa e aprova, o resultado vai para produção, é monitorado e o aprendizado volta para a próxima demanda.">
+      <div class="fig" role="img" aria-label="Fluxo agêntico de uma empresa: a demanda do negócio chega, uma pessoa define o objetivo, um orquestrador divide o trabalho entre agentes de especificação, código, testes e segurança que trabalham em paralelo, uma pessoa revisa, a mudança passa pela homologação, uma pessoa aprova, o resultado vai para produção, é monitorado e o aprendizado volta para a próxima demanda.">
         <svg id="heroSvg" viewBox="0 0 600 520" aria-hidden="true"></svg>
       </div>
-      <div class="flowcap" aria-hidden="true"><span class="fstep" id="fstep">1/7</span><span id="fcap">A demanda do negócio chega</span></div>
+      <div class="flowcap" aria-hidden="true"><span class="fstep" id="fstep">1/9</span><span id="fcap">A demanda do negócio chega</span></div>
     </div>
   </div>
 </header>
@@ -335,7 +345,7 @@ footer .fine{margin-top:28px;color:#7a8291}
   <div class="wrap">
     <p class="kicker">Nosso caminho</p>
     <h2 class="reveal">Mudar com método, não com improviso.</h2>
-    <p class="lead">O IA First organiza a mudança em três frentes. A IA amplifica, mas as decisões críticas continuam com as pessoas: arquitetura, aprovação de código e o aceite do que vai para produção.</p>
+    <p class="lead">O AI First organiza a mudança em três frentes. A IA amplifica, mas as decisões críticas continuam com as pessoas: arquitetura, aprovação de código e o aceite do que vai para produção.</p>
     <div class="pillars">
       <div class="pillar reveal"><h3>Cultura</h3><p>Liderança e capacitação para que cada pessoa saiba trabalhar com agentes, com segurança e no dia a dia.</p></div>
       <div class="pillar reveal"><h3>Método</h3><p>Um ciclo de desenvolvimento em seis fases, do foco no problema à observabilidade em produção, com a IA em cada etapa.</p></div>
@@ -350,6 +360,19 @@ footer .fine{margin-top:28px;color:#7a8291}
     </div>
   </div>
 </section>
+<section class="finale" id="final">
+  <div class="wrap">
+    <p class="kicker">No fim, é sobre isso</p>
+    <blockquote>
+      <p>“É a construção mais divertida que já tive.”</p>
+      <footer>Boris Cherny, criador do Claude Code, sobre trabalhar com agentes</footer>
+    </blockquote>
+    <p class="finale-lead">Menos tempo digitando. Mais tempo criando, decidindo e vendo as ideias saírem do papel.</p>
+    <p class="finale-big">O trabalho ficou <em>divertido.</em></p>
+    <div class="clips" data-clips="jetpack"></div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <h3>Fontes</h3>
@@ -385,7 +408,7 @@ const EVENTS = [
   {era:"agentes", when:"Jun. 2025", clips:"sw3", title:"“Software 3.0”: o prompt vira programa", text:"Andrej Karpathy descreve a nova fase do software, em que se programa dando instruções em linguagem natural.", why:"Ganha força a ideia de que a habilidade central é explicar com clareza o que se quer construir.", src:"YC AI Startup School"},
   {era:"agentes", when:"2026", clips:"dados,garryyc", title:"Times de agentes trabalhando em paralelo", text:"75% do código novo do Google já vem da IA, e 65% dos desenvolvedores usam agentes. Um engenheiro coordena vários agentes ao mesmo tempo: um corrige, outro testa, outro documenta.", why:"O gargalo deixa de ser escrever e passa a ser decidir o que construir, revisar e responder pelo resultado.", src:"Google, JetBrains e Stack Overflow, via Tech With Tim"},
   {era:"agentes", when:"Set. 2026", clips:"jetpack", title:"“Como ter um jetpack”", text:"Boris Cherny, criador do Claude Code, prevê que em cerca de um ano qualquer pessoa vai conseguir programar tão bem quanto ele.", why:"Para ele, curiosidade, julgamento e responsabilidade passam a valer mais que domínio de código, e isso não depende de senioridade.", src:"Computer History Museum"},
-  {era:"nos", when:"Agora", title:"Nosso time começa o IA First", text:"Um método para trazer agentes para o trabalho de engenharia com segurança, governança e medição de resultado.", why:"Quem aprende a dirigir agentes primeiro define o padrão para o resto da organização.", now:true}
+  {era:"nos", when:"Agora", title:"Nosso time começa o AI First", text:"Um método para trazer agentes para o trabalho de engenharia com segurança, governança e medição de resultado.", why:"Quem aprende a dirigir agentes primeiro define o padrão para o resto da organização.", now:true}
 ];
 const CLIPS = {
   garry400:   {id:"eBUyTS7SzV4", start:92,   end:155,  label:"Garry Tan: de 14 linhas por dia a 400x", src:"Garry Tan, AI Engineer, 2026"},
@@ -622,10 +645,12 @@ const P={
   dem_def:"M92 82 L92 140",
   def_orq:"M126 178 L182 178",
   orq_l:[68,148,228,308].map(y=>`M262 178 C 292 178, 294 ${y}, 326 ${y}`),
-  l_rev:[68,148,228,308].map(y=>`M580 ${y} H584 Q592 ${y} 592 ${y+8} V404 Q592 418 578 418 H510`),
-  rev_prod:"M438 420 H 330 Q 316 420 316 432 V 438",
-  prod_mon:"M244 470 L190 470",
-  mon_dem:"M40 462 C 10 462, 10 54, 16 54 L 18 54"
+  l_rev:[68,148,228,308].map(y=>`M580 ${y} H584 Q592 ${y} 592 ${y+8} V388 Q592 400 580 400 H552`),
+  rev_hml:"M494 400 H478",
+  hml_apr:"M330 401 H298",
+  apr_prod:"M268 426 V452",
+  prod_mon:"M196 483 H178",
+  mon_dem:"M30 483 C 8 483, 8 54, 14 54 L 16 54"
 };
 const paths={};
 const addPath=(id,d,extra={})=>{ paths[id]=el("path",Object.assign({d,class:"ln","marker-end":"url(#arr)"},extra)); };
@@ -633,7 +658,7 @@ addPath("dem_def",P.dem_def); addPath("def_orq",P.def_orq);
 P.orq_l.forEach((d,i)=>addPath("orq_l"+i,d)); P.l_rev.forEach((d,i)=>addPath("l_rev"+i,d));
 // pontos de junção no barramento que leva à revisão
 const joints=[68,148,228,308].map(y=>el("circle",{cx:592,cy:y+8,r:3.5,fill:LINE}));
-addPath("rev_prod",P.rev_prod); addPath("prod_mon",P.prod_mon);
+addPath("rev_hml",P.rev_hml); addPath("hml_apr",P.hml_apr); addPath("apr_prod",P.apr_prod); addPath("prod_mon",P.prod_mon);
 addPath("mon_dem",P.mon_dem,{"stroke-dasharray":"3 6"});
 
 // ícones simples (traço)
@@ -644,6 +669,7 @@ const ICON={
   test:(g,x,y)=>{ el("path",{d:`M${x+6} ${y} v6 l-6 11 h20 l-6 -11 v-6 M${x+4} ${y} h12`,fill:"none",stroke:ORANGE,"stroke-width":1.8,"stroke-linejoin":"round"},g); },
   shield:(g,x,y)=>{ el("path",{d:`M${x+10} ${y} l9 4 v6 c0 5 -4 8 -9 10 c-5 -2 -9 -5 -9 -10 v-6 z`,fill:"none",stroke:ORANGE,"stroke-width":1.8,"stroke-linejoin":"round"},g); },
   rocket:(g,x,y)=>{ el("path",{d:`M${x+10} ${y} c5 4 6 10 4 15 h-8 c-2 -5 -1 -11 4 -15 z M${x+6} ${y+15} l-3 4 M${x+14} ${y+15} l3 4`,fill:"none",stroke:ORANGE,"stroke-width":1.8,"stroke-linejoin":"round"},g); },
+  env:(g,x,y)=>{ el("path",{d:`M${x+1} ${y+1} h18 v6 h-18 z M${x+1} ${y+11} h18 v6 h-18 z M${x+5} ${y+4} h1 M${x+5} ${y+14} h1`,fill:"none",stroke:ORANGE,"stroke-width":1.8,"stroke-linejoin":"round"},g); },
   chart:(g,x,y)=>{ el("path",{d:`M${x} ${y+18} h20 M${x+2} ${y+14} l5 -5 l4 3 l7 -9`,fill:"none",stroke:ORANGE,"stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round"},g); }
 };
 
@@ -659,14 +685,14 @@ function card(id,x,y,w,h,icon,title,sub){
   const st=txt(g,x+50,y+(h>60?38:h/2+13),sub,{fill:SOFT,"font-size":11.5});
   nodes[id]={g,r,st}; return nodes[id];
 }
-function person(id,cx,cy,label){
-  const g=el("g",{});
-  const ring=el("circle",{cx,cy,r:30,fill:"none",stroke:ORANGE,"stroke-width":2,opacity:0},g);
-  const glow=el("circle",{cx,cy,r:52,fill:"url(#glw)",opacity:0},g);
-  el("circle",{cx,cy,r:30,fill:ORANGE},g);
-  el("circle",{cx,cy:cy-8,r:8.5,fill:"#121826"},g);
-  el("path",{d:`M${cx-15} ${cy+15} a15 12 0 0 1 30 0`,fill:"#121826"},g);
-  txt(g,cx,cy+48,label,{"text-anchor":"middle",fill:INK,"font-family":"Space Grotesk,Arial","font-weight":600,"font-size":13});
+function person(id,cx,cy,label,R=30,labelAbove=false){
+  const g=el("g",{}); const k=R/30;
+  const ring=el("circle",{cx,cy,r:R,fill:"none",stroke:ORANGE,"stroke-width":2,opacity:0},g);
+  const glow=el("circle",{cx,cy,r:R*1.75,fill:"url(#glw)",opacity:0},g);
+  el("circle",{cx,cy,r:R,fill:ORANGE},g);
+  el("circle",{cx,cy:cy-8*k,r:8.5*k,fill:"#121826"},g);
+  el("path",{d:`M${cx-15*k} ${cy+15*k} a${15*k} ${12*k} 0 0 1 ${30*k} 0`,fill:"#121826"},g);
+  txt(g,cx,labelAbove?cy-R-10:cy+R+18,label,{"text-anchor":"middle",fill:INK,"font-family":"Space Grotesk,Arial","font-weight":600,"font-size":13});
   nodes[id]={g,glow,ring}; return nodes[id];
 }
 
@@ -698,34 +724,44 @@ const agents=AG.map((a,i)=>{
 });
 
 // revisão humana com o "diff" aprovado
-person("rev",470,418,"Você revisa e aprova");
+person("rev",524,400,"Você revisa",26);
 const diff=el("g",{opacity:0});
-el("rect",{x:330,y:364,width:96,height:44,rx:9,fill:"#0F1520",stroke:LINE},diff);
-txt(diff,342,382,"+128",{fill:"#7FD29B","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
-txt(diff,382,382,"−14",{fill:"#FF8A80","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
-txt(diff,342,398,"4 arquivos",{fill:MUTED,"font-size":10.5});
-const badge=el("g",{opacity:0});
-el("circle",{cx:494,cy:394,r:11,fill:"#F7F5F0"},badge);
-el("path",{d:"M488 394 l4 4 l8 -9",fill:"none",stroke:"#121826","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"},badge);
+el("rect",{x:478,y:448,width:96,height:44,rx:9,fill:"#0F1520",stroke:LINE},diff);
+txt(diff,490,466,"+128",{fill:"#7FD29B","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
+txt(diff,530,466,"−14",{fill:"#FF8A80","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
+txt(diff,490,482,"4 arquivos",{fill:MUTED,"font-size":10.5});
+const mkBadge=(cx,cy)=>{ const g=el("g",{opacity:0}); el("circle",{cx,cy,r:10,fill:"#F7F5F0"},g); el("path",{d:`M${cx-6} ${cy} l4 4 l8 -9`,fill:"none",stroke:"#121826","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"},g); return g; };
+const badge=mkBadge(544,380);
 
-card("prod",244,444,138,52,"rocket","Produção","publicando…");
+// homologação: ambiente de testes de aceite
+const hml=card("hml",330,376,148,50,"env","Homologação","aguardando");
+el("rect",{x:380,y:417,width:84,height:3,rx:1.5,fill:LINE},hml.g);
+const hmlBar=el("rect",{x:380,y:417,width:0,height:3,rx:1.5,fill:"url(#bar)"},hml.g);
+
+// segunda aprovação humana, antes da produção
+person("apr",268,401,"Você aprova",24,true);
+const badge2=mkBadge(286,383);
+
+card("prod",196,456,138,52,"rocket","Produção","aguardando");
 const live=el("g",{opacity:0});
-el("circle",{cx:368,cy:458,r:4,fill:ORANGE},live); el("circle",{cx:368,cy:458,r:4,fill:ORANGE,class:"pulse"},live);
-card("mon",40,444,146,52,"chart","Monitora","aprendendo");
+el("circle",{cx:320,cy:470,r:4,fill:ORANGE},live); el("circle",{cx:320,cy:470,r:4,fill:ORANGE,class:"pulse"},live);
+card("mon",30,456,146,52,"chart","Monitora","observando");
 
 // partículas com rastro
 const mkPacket=()=>[0,1,2].map(j=>el("circle",{r:6-j*1.6,fill:ORANGE,opacity:1-j*0.3,cx:-30,cy:-30}));
 const packets=[...Array(6)].map(mkPacket);
 
-const T=14;
+const T=16.6;
 const STEPS=[
   {t:0,    cap:"A demanda do negócio chega"},
   {t:1.2,  cap:"Você define o objetivo e o critério de pronto"},
   {t:2.4,  cap:"O orquestrador divide o trabalho entre agentes"},
   {t:3.4,  cap:"Os agentes trabalham ao mesmo tempo"},
-  {t:7.8,  cap:"Você revisa a mudança e aprova: a decisão é humana"},
-  {t:9.8,  cap:"O resultado vai para produção"},
-  {t:11.6, cap:"O monitoramento devolve o aprendizado para a próxima demanda"}
+  {t:7.8,  cap:"Você revisa a mudança: a decisão é humana"},
+  {t:9.4,  cap:"Em homologação, a mudança passa pelos testes de aceite"},
+  {t:11.4, cap:"Você aprova a ida para produção"},
+  {t:12.6, cap:"O resultado vai para produção"},
+  {t:14.2, cap:"O monitoramento devolve o aprendizado para a próxima demanda"}
 ];
 const L={}; for(const k in paths) L[k]=paths[k].getTotalLength();
 const at=(id,k)=>paths[id].getPointAtLength(Math.max(0,Math.min(1,k))*L[id]);
@@ -739,10 +775,11 @@ let lastStep=-1;
 function frame(t){
   packets.forEach(hide);
   for(const k in paths) lit(k,false);
-  ["dem","def","l0","l1","l2","l3","rev","prod","mon"].forEach(id=>act(id,false));
+  ["dem","def","l0","l1","l2","l3","rev","hml","apr","prod","mon"].forEach(id=>act(id,false));
   nodes.orq.glow.setAttribute("opacity",0); nodes.orq.ring.setAttribute("opacity",.35);
-  diff.setAttribute("opacity",0); badge.setAttribute("opacity",0); live.setAttribute("opacity",0);
-  nodes.prod.st.textContent="aguardando"; nodes.mon.st.textContent="observando";
+  diff.setAttribute("opacity",0); badge.setAttribute("opacity",0); badge2.setAttribute("opacity",0); live.setAttribute("opacity",0);
+  nodes.prod.st.textContent="aguardando"; nodes.mon.st.textContent="observando"; nodes.hml.st.textContent="aguardando"; nodes.hml.st.setAttribute("fill",SOFT); hmlBar.setAttribute("width",0);
+  ["hml","apr"].forEach(id=>act(id,false));
 
   if(t<1.2){ act("dem",true); lit("dem_def",true); move(packets[0],"dem_def",seg(t,0.15,1.2)); }
   else if(t<2.4){ act("def",true); lit("def_orq",true); move(packets[0],"def_orq",seg(t,1.4,2.4)); }
@@ -750,27 +787,42 @@ function frame(t){
 
   agents.forEach((a,i)=>{
     const k=t<3.4?0:Math.min(1,(t-3.4)/AG[i].sp);
-    const shown=t>=12.6?Math.max(0,1-(t-12.6)/1.2)*k:k;
+    const shown=t>=15.4?Math.max(0,1-(t-15.4)/1.1)*k:k;
     a.bar.setAttribute("width",shown*150);
-    a.pct.textContent=t>=3.4&&t<12.6?Math.round(k*100)+"%":"";
-    a.st.textContent=t<3.4||t>=12.6?"aguardando":(k<.35?AG[i].msgs[0]:k<1?AG[i].msgs[1]:AG[i].msgs[2]);
-    a.st.setAttribute("fill",k>=1&&t<12.6?"#FFB066":SOFT);
+    a.pct.textContent=t>=3.4&&t<15.4?Math.round(k*100)+"%":"";
+    a.st.textContent=t<3.4||t>=15.4?"aguardando":(k<.35?AG[i].msgs[0]:k<1?AG[i].msgs[1]:AG[i].msgs[2]);
+    a.st.setAttribute("fill",k>=1&&t<15.4?"#FFB066":SOFT);
     act("l"+i, t>=3.4 && k<1);
   });
   if(t>=3.4 && t<7.0) nodes.orq.ring.setAttribute("opacity",.8);
   joints.forEach(j=>j.setAttribute("fill",LINE));
   if(t>=6.9 && t<7.8){ joints.forEach(j=>j.setAttribute("fill",ORANGE)); for(let i=0;i<4;i++){ lit("l_rev"+i,true); move(packets[i],"l_rev"+i,seg(t,6.9,7.8)); } }
-  if(t>=7.8 && t<9.8){ act("rev",true); diff.setAttribute("opacity",Math.min(1,(t-7.8)/0.3)); if(t>=8.7) badge.setAttribute("opacity",1); }
-  if(t>=9.0 && t<9.8){ diff.setAttribute("opacity",1); badge.setAttribute("opacity",1); lit("rev_prod",true); move(packets[4],"rev_prod",seg(t,9.0,9.8)); }
-  if(t>=9.8 && t<11.6){ act("prod",true); nodes.prod.st.textContent=t<10.6?"publicando…":"no ar"; if(t>=10.6) live.setAttribute("opacity",1); }
-  if(t>=10.8 && t<11.6){ lit("prod_mon",true); move(packets[4],"prod_mon",seg(t,10.8,11.6)); }
-  if(t>=11.6){ live.setAttribute("opacity",1); nodes.prod.st.textContent="no ar"; act("mon",true); nodes.mon.st.textContent="aprendendo"; lit("mon_dem",true); move(packets[5],"mon_dem",seg(t,11.8,13.6)); }
+  // 1ª decisão humana: revisão do código
+  if(t>=7.8 && t<9.4){ act("rev",true); diff.setAttribute("opacity",Math.min(1,(t-7.8)/0.3)); if(t>=8.5) badge.setAttribute("opacity",1); }
+  if(t>=8.8 && t<9.4){ lit("rev_hml",true); move(packets[4],"rev_hml",seg(t,8.8,9.4)); }
+  // homologação
+  if(t>=9.4){ badge.setAttribute("opacity",t<15.4?1:0); }
+  if(t>=9.4 && t<11.4){
+    act("hml",true); const k=Math.min(1,(t-9.4)/1.4);
+    hmlBar.setAttribute("width",k*84);
+    nodes.hml.st.textContent=k<1?"testes de aceite…":"✓ validado"; nodes.hml.st.setAttribute("fill",k<1?SOFT:"#FFB066");
+  }
+  if(t>=11.4 && t<15.4){ hmlBar.setAttribute("width",84); nodes.hml.st.textContent="✓ validado"; nodes.hml.st.setAttribute("fill","#FFB066"); }
+  if(t>=10.8 && t<11.4){ lit("hml_apr",true); move(packets[4],"hml_apr",seg(t,10.8,11.4)); }
+  // 2ª decisão humana: aprovação para produção
+  if(t>=11.4 && t<12.6){ act("apr",true); if(t>=11.9) badge2.setAttribute("opacity",1); }
+  if(t>=12.6 && t<15.4) badge2.setAttribute("opacity",1);
+  if(t>=12.0 && t<12.6){ lit("apr_prod",true); move(packets[4],"apr_prod",seg(t,12.0,12.6)); }
+  // produção e monitoramento
+  if(t>=12.6 && t<14.2){ act("prod",true); nodes.prod.st.textContent=t<13.4?"publicando…":"no ar"; if(t>=13.4) live.setAttribute("opacity",1); }
+  if(t>=13.6 && t<14.2){ lit("prod_mon",true); move(packets[4],"prod_mon",seg(t,13.6,14.2)); }
+  if(t>=14.2){ live.setAttribute("opacity",t<15.4?1:0); nodes.prod.st.textContent=t<15.4?"no ar":"aguardando"; act("mon",true); nodes.mon.st.textContent="aprendendo"; lit("mon_dem",true); move(packets[5],"mon_dem",seg(t,14.4,16.4)); }
 
   let si=0; STEPS.forEach((s,i)=>{ if(t>=s.t) si=i; });
-  if(si!==lastStep){ lastStep=si; cap.textContent=STEPS[si].cap; stepEl.textContent=`${si+1}/7`; }
+  if(si!==lastStep){ lastStep=si; cap.textContent=STEPS[si].cap; stepEl.textContent=`${si+1}/${STEPS.length}`; }
 }
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduce){ frame(6.0); cap.textContent="Agentes trabalham em paralelo; as decisões continuam com as pessoas"; stepEl.textContent="Fluxo"; }
+if(reduce){ frame(10.4); cap.textContent="Agentes trabalham em paralelo; as decisões continuam com as pessoas"; stepEl.textContent="Fluxo"; }
 else {
   const t0=performance.now(); let visible=true;
   new IntersectionObserver(e=>{ visible=e[0].isIntersecting; }).observe(svg);
