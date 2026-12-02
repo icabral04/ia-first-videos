@@ -118,7 +118,7 @@ function play(){
   player.loadVideoById({videoId:s.id,startSeconds:s.start,endSeconds:s.end});
   // garantia extra: alguns vídeos ignoram endSeconds
   clearInterval(endWatch);
-  endWatch=setInterval(()=>{ try{ if(player.getCurrentTime()>=s.end-0.2 && SEQ[idx]===s){ clearInterval(endWatch); go(idx+1);} }catch(e){} },250);
+  endWatch=setInterval(()=>{ try{ if(player.getPlayerState()===1) legendaPt(); if(player.getCurrentTime()>=s.end-0.2 && SEQ[idx]===s){ clearInterval(endWatch); go(idx+1);} }catch(e){} },250);
 }
 function fmt(t){ const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0"); }
 
@@ -142,25 +142,23 @@ document.addEventListener("keydown",e=>{
   else if(e.key===" " && idx>=0){ e.preventDefault(); $("pause").click(); }
 });
 
-let capTries=0;
+let capTries=0, lastCap=0;
 function legendaPt(){
-  // liga a legenda e pede ao YouTube a tradução automática para o português
-  try{ player.loadModule("captions"); }catch(_){}
-  setTimeout(()=>{
-    try{
-      const cur=player.getOption("captions","track")||{};
-      if(cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) return;
-      if(cur.languageCode && /^pt/.test(cur.languageCode)) return;
-      const list=player.getOption("captions","tracklist")||[];
-      const base=list.find(t=>t.kind!=="asr")||list[0];
-      if(base){
-        if(/^pt/.test(base.languageCode)) player.setOption("captions","track",{languageCode:base.languageCode});
-        else player.setOption("captions","track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
-        player.setOption("captions","fontSize",1);
-      }
-    }catch(_){}
-    if(++capTries<6) setTimeout(legendaPt,800);
-  },700);
+  // liga a legenda e pede ao YouTube a tradução automática para o português.
+  // Roda de novo a cada 1,5 s durante o trecho, porque um anúncio ou a troca de vídeo desfaz a escolha.
+  if(Date.now()-lastCap<1400) return; lastCap=Date.now();
+  try{
+    if(capTries++===0) player.loadModule("captions");
+    const cur=player.getOption("captions","track")||{};
+    if(cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) return;
+    if(cur.languageCode && /^pt/.test(cur.languageCode)) return;
+    const list=player.getOption("captions","tracklist")||[];
+    if(!list.length){ player.loadModule("captions"); return; }
+    const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
+    if(/^pt/.test(base.languageCode)) player.setOption("captions","track",{languageCode:base.languageCode});
+    else player.setOption("captions","track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
+    player.setOption("captions","fontSize",1);
+  }catch(_){}
 }
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("player",{
@@ -168,7 +166,7 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:"pt",hl:"pt-BR"},
     events:{
       onReady:()=>{ ready=true; },
-      onStateChange:e=>{ if(e.data===YT.PlayerState.PLAYING && capTries===0){ legendaPt(); }
+      onStateChange:e=>{ if(e.data===YT.PlayerState.PLAYING){ legendaPt(); }
         if(e.data===YT.PlayerState.ENDED && !inCard && idx>=0 && idx<SEQ.length){ clearInterval(endWatch); go(idx+1); } },
       onError:e=>{ err.textContent=`O YouTube recusou este trecho (erro ${e.data}). Use “Próximo” para seguir.`; err.style.display="block"; }
     }
