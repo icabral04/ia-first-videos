@@ -598,6 +598,8 @@ el("defs").innerHTML=`
   <radialGradient id="glw" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${ORANGE}" stop-opacity=".5"/><stop offset="1" stop-color="${ORANGE}" stop-opacity="0"/></radialGradient>
   <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222C42"/><stop offset="1" stop-color="#171F2E"/></linearGradient>
   <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="${ORANGE}"/></linearGradient>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="${LINE}"/></marker>
+  <marker id="arrOn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="${ORANGE}"/></marker>
   <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".35"/></filter>
   <style>
     .ln{fill:none;stroke:${LINE};stroke-width:2}
@@ -617,18 +619,20 @@ band(316,8,276,354,"AGENTES EM PARALELO");
 
 // caminhos
 const P={
-  dem_def:"M92 82 L92 142",
-  def_orq:"M126 178 L186 178",
-  orq_l:[68,148,228,308].map(y=>`M262 178 C 292 178, 296 ${y}, 330 ${y}`),
-  l_rev:[68,148,228,308].map(y=>`M580 ${y} C 600 ${y}, 600 ${Math.max(y,330)+40}, 560 410 L 512 418`),
-  rev_prod:"M440 448 L382 466",
-  prod_mon:"M244 470 L186 470",
-  mon_dem:"M40 456 C 12 456, 12 52, 22 52 L 30 52"
+  dem_def:"M92 82 L92 140",
+  def_orq:"M126 178 L182 178",
+  orq_l:[68,148,228,308].map(y=>`M262 178 C 292 178, 294 ${y}, 326 ${y}`),
+  l_rev:[68,148,228,308].map(y=>`M580 ${y} H584 Q592 ${y} 592 ${y+8} V404 Q592 418 578 418 H510`),
+  rev_prod:"M440 432 C 420 452, 404 466, 386 468",
+  prod_mon:"M244 470 L190 470",
+  mon_dem:"M40 462 C 10 462, 10 54, 16 54 L 18 54"
 };
 const paths={};
-const addPath=(id,d,extra={})=>{ paths[id]=el("path",Object.assign({d,class:"ln"},extra)); };
+const addPath=(id,d,extra={})=>{ paths[id]=el("path",Object.assign({d,class:"ln","marker-end":"url(#arr)"},extra)); };
 addPath("dem_def",P.dem_def); addPath("def_orq",P.def_orq);
-P.orq_l.forEach((d,i)=>addPath("orq_l"+i,d)); P.l_rev.forEach((d,i)=>addPath("l_rev"+i,d,{opacity:.85}));
+P.orq_l.forEach((d,i)=>addPath("orq_l"+i,d)); P.l_rev.forEach((d,i)=>addPath("l_rev"+i,d));
+// pontos de junção no barramento que leva à revisão
+const joints=[68,148,228,308].map(y=>el("circle",{cx:592,cy:y+8,r:3.5,fill:LINE}));
 addPath("rev_prod",P.rev_prod); addPath("prod_mon",P.prod_mon);
 addPath("mon_dem",P.mon_dem,{"stroke-dasharray":"3 6"});
 
@@ -729,7 +733,7 @@ const seg=(t,a,b)=>(t-a)/(b-a);
 const ease=k=>k<0?0:k>1?1:(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);
 function move(pk,id,k){ pk.forEach((c,j)=>{ const p=at(id,ease(k)-j*0.035); c.setAttribute("cx",p.x); c.setAttribute("cy",p.y); }); }
 function hide(pk){ pk.forEach(c=>{ c.setAttribute("cx",-30); c.setAttribute("cy",-30); }); }
-function lit(id,on){ paths[id].classList.toggle("on",on); }
+function lit(id,on){ paths[id].classList.toggle("on",on); paths[id].setAttribute("marker-end",on?"url(#arrOn)":"url(#arr)"); }
 function act(id,on){ const n=nodes[id]; if(!n) return; if(n.r) n.r.setAttribute("stroke",on?ORANGE:LINE); if(n.glow) n.glow.setAttribute("opacity",on?1:0); if(n.ring && id!=="orq") n.ring.setAttribute("opacity",on?1:0); }
 let lastStep=-1;
 function frame(t){
@@ -754,7 +758,8 @@ function frame(t){
     act("l"+i, t>=3.4 && k<1);
   });
   if(t>=3.4 && t<7.0) nodes.orq.ring.setAttribute("opacity",.8);
-  if(t>=6.9 && t<7.8){ for(let i=0;i<4;i++){ lit("l_rev"+i,true); move(packets[i],"l_rev"+i,seg(t,6.9,7.8)); } }
+  joints.forEach(j=>j.setAttribute("fill",LINE));
+  if(t>=6.9 && t<7.8){ joints.forEach(j=>j.setAttribute("fill",ORANGE)); for(let i=0;i<4;i++){ lit("l_rev"+i,true); move(packets[i],"l_rev"+i,seg(t,6.9,7.8)); } }
   if(t>=7.8 && t<9.8){ act("rev",true); diff.setAttribute("opacity",Math.min(1,(t-7.8)/0.3)); if(t>=8.7) badge.setAttribute("opacity",1); }
   if(t>=9.0 && t<9.8){ diff.setAttribute("opacity",1); badge.setAttribute("opacity",1); lit("rev_prod",true); move(packets[4],"rev_prod",seg(t,9.0,9.8)); }
   if(t>=9.8 && t<11.6){ act("prod",true); nodes.prod.st.textContent=t<10.6?"publicando…":"no ar"; if(t>=10.6) live.setAttribute("opacity",1); }
