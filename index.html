@@ -57,9 +57,14 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.sub{font-size:clamp(18px,1.6vw,21px);color:var(--soft);margin-top:24px;max-width:46ch}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
-.fig{position:relative;aspect-ratio:1/0.9;min-height:320px}
+.fig{position:relative;aspect-ratio:560/500;min-height:280px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:1/0.8;max-width:560px}}
+
+
+.flow{display:flex;flex-direction:column;gap:12px}
+.flowcap{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--night2);color:var(--paper);font-size:16px}
+.flowcap .fstep{font:700 13px var(--display);color:var(--night);background:var(--accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d9d3c7}
@@ -221,8 +226,11 @@ footer .fine{margin-top:28px;color:#7a8291}
         <a class="btn ghost" href="videos/">▶ Assistir os trechos (6 min)</a>
       </div>
     </div>
-    <div class="fig" aria-label="Diagrama: uma pessoa no centro dirige quatro agentes que trabalham em paralelo em tarefas diferentes" role="img">
-      <svg id="heroSvg" viewBox="0 0 560 500" aria-hidden="true"></svg>
+    <div class="flow">
+      <div class="fig" role="img" aria-label="Fluxo agêntico de uma empresa: a demanda do negócio chega, uma pessoa define o objetivo, um orquestrador divide o trabalho entre agentes de especificação, código, testes e segurança que trabalham em paralelo, uma pessoa revisa e aprova, o resultado vai para produção, é monitorado e o aprendizado volta para a próxima demanda.">
+        <svg id="heroSvg" viewBox="0 0 560 500" aria-hidden="true"></svg>
+      </div>
+      <div class="flowcap" aria-hidden="true"><span class="fstep" id="fstep">1/7</span><span id="fcap">A demanda do negócio chega</span></div>
     </div>
   </div>
 </header>
@@ -577,33 +585,98 @@ async function openClip(btn){
 }
 document.addEventListener("click",e=>{ const b=e.target.closest(".clipbtn"); if(b) openClip(b); });
 
-// hero diagram: a person dispatching tasks to four agent lanes
-const svg = document.getElementById("heroSvg");
-const lanes = [
-  {y:70,  label:"Agente 1 · corrige o bug"},
-  {y:180, label:"Agente 2 · escreve os testes"},
-  {y:290, label:"Agente 3 · atualiza a documentação"},
-  {y:400, label:"Agente 4 · revisa a segurança"}
+// ---------- animação do topo: o fluxo agêntico de uma empresa ----------
+{
+const svg=document.getElementById("heroSvg"), cap=document.getElementById("fcap"), stepEl=document.getElementById("fstep");
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs,parent=svg)=>{ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent.appendChild(e); return e; };
+const txt=(x,y,str,attrs={})=>{ const t=el("text",Object.assign({x,y,"font-family":"Inter,Arial","font-size":13,fill:"#C9D1E0"},attrs)); t.textContent=str; return t; };
+
+// fundo e brilho
+const defs=el("defs",{});
+defs.innerHTML='<radialGradient id="glw" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EC7000" stop-opacity=".45"/><stop offset="1" stop-color="#EC7000" stop-opacity="0"/></radialGradient><linearGradient id="lane" x1="0" x2="1"><stop offset="0" stop-color="#1F2940"/><stop offset="1" stop-color="#18202F"/></linearGradient>';
+
+// caminhos (desenhados primeiro, ficam por baixo)
+const P={
+  dem_def:"M80 74 L80 150",
+  def_orq:"M112 186 L142 186",
+  orq_l:[ "M272 186 C 290 186, 288 66, 304 66", "M272 186 C 292 186, 290 140, 304 140", "M272 186 C 292 186, 290 214, 304 214", "M272 186 C 290 186, 288 288, 304 288" ],
+  l_rev:[ "M510 66 C 540 66, 540 360, 470 392", "M510 140 C 536 140, 536 360, 470 392", "M510 214 C 532 214, 532 360, 470 392", "M510 288 C 528 288, 528 370, 470 392" ],
+  rev_prod:"M402 410 L330 452",
+  prod_mon:"M232 462 L166 462",
+  mon_dem:"M62 462 C 18 462, 18 40, 30 40 C 40 40, 30 56, 30 56"
+};
+const paths={};
+const addPath=(id,d,extra={})=>{ paths[id]=el("path",Object.assign({d,fill:"none",stroke:"#2A3344","stroke-width":2},extra)); };
+addPath("dem_def",P.dem_def); addPath("def_orq",P.def_orq);
+P.orq_l.forEach((d,i)=>addPath("orq_l"+i,d)); P.l_rev.forEach((d,i)=>addPath("l_rev"+i,d));
+addPath("rev_prod",P.rev_prod); addPath("prod_mon",P.prod_mon);
+addPath("mon_dem","M62 462 C 14 462, 14 50, 22 50 L 40 50",{ "stroke-dasharray":"4 6" });
+
+// nós
+const nodes={};
+function pill(id,x,y,w,label,sub){ const g=el("g",{}); const r=el("rect",{x,y,width:w,height:46,rx:12,fill:"url(#lane)",stroke:"#2A3344","stroke-width":1.5},g); g.appendChild(txt(x+14,y+20,label,{fill:"#F7F5F0","font-family":"Space Grotesk,Arial","font-weight":600,"font-size":14})); if(sub) g.appendChild(txt(x+14,y+37,sub,{"font-size":11.5})); nodes[id]={g,r}; return g; }
+function person(id,cx,cy,label){ const g=el("g",{}); const glow=el("circle",{cx,cy,r:46,fill:"url(#glw)",opacity:0},g); const c=el("circle",{cx,cy,r:30,fill:"#EC7000"},g); el("circle",{cx,cy:cy-8,r:8.5,fill:"#121826"},g); el("path",{d:`M${cx-15} ${cy+15} a15 12 0 0 1 30 0`,fill:"#121826"},g); const t=txt(cx,cy+48,label,{"text-anchor":"middle",fill:"#F7F5F0","font-family":"Space Grotesk,Arial","font-weight":600,"font-size":13}); g.appendChild(t); nodes[id]={g,glow,c}; return g; }
+
+pill("dem",20,28,120,"Demanda","do negócio");
+person("def",80,186,"Você define");
+pill("orq",142,163,130,"Orquestrador","divide o trabalho");
+const LANES=[["Agente de especificação","escreve os requisitos"],["Agente de código","implementa a solução"],["Agente de testes","cria e roda os testes"],["Agente de segurança","verifica riscos"]];
+const ly=[44,118,192,266], bars=[];
+LANES.forEach((l,i)=>{ pill("l"+i,304,ly[i],206,l[0],l[1]); el("rect",{x:304,y:ly[i]+50,width:206,height:5,rx:2.5,fill:"#2A3344"}); bars.push(el("rect",{x:304,y:ly[i]+50,width:0,height:5,rx:2.5,fill:"#EC7000"})); });
+person("rev",436,400,"Você revisa e aprova");
+const check=el("path",{d:"M424 401 l8 8 l16 -18",fill:"none",stroke:"#121826","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round",opacity:0});
+pill("prod",232,440,98,"Produção","no ar");
+pill("mon",62,440,104,"Monitora","e aprende");
+
+// partículas
+const packets=[...Array(6)].map(()=>el("circle",{r:6,fill:"#EC7000",cx:-20,cy:-20}));
+
+// linha do tempo (segundos)
+const T=13;
+const STEPS=[
+  {t:0,   cap:"A demanda do negócio chega"},
+  {t:1.2, cap:"Você define o objetivo e o critério de pronto"},
+  {t:2.4, cap:"O orquestrador divide o trabalho entre agentes"},
+  {t:3.4, cap:"Os agentes trabalham ao mesmo tempo"},
+  {t:7.6, cap:"Você revisa e aprova: a decisão é humana"},
+  {t:9.4, cap:"O resultado vai para produção, monitorado"},
+  {t:11.2,cap:"O aprendizado volta para a próxima demanda"}
 ];
-let s = `<defs>
-  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EC7000" stop-opacity=".35"/><stop offset="1" stop-color="#EC7000" stop-opacity="0"/></radialGradient>
-  <linearGradient id="lane" x1="0" x2="1"><stop offset="0" stop-color="#1F2940"/><stop offset="1" stop-color="#18202F"/></linearGradient>
-</defs>
-<circle cx="80" cy="250" r="110" fill="url(#glow)"/>`;
-lanes.forEach((l,i)=>{
-  s += `<path d="M118 250 C 170 250, 170 ${l.y+22}, 210 ${l.y+22}" fill="none" stroke="#2A3344" stroke-width="2"/>
-  <circle r="5" cx="-20" cy="-20" fill="#EC7000"><animateMotion dur="2.4s" begin="-${i*0.6}s" repeatCount="indefinite" path="M118 250 C 170 250, 170 ${l.y+22}, 210 ${l.y+22}"/></circle>
-  <rect x="210" y="${l.y}" width="330" height="44" rx="10" fill="url(#lane)" stroke="#2A3344"/>
-  <text x="228" y="${l.y+27}" fill="#C9D1E0" font-family="Inter,Arial" font-size="15">${l.label}</text>
-  <rect x="210" y="${l.y+52}" width="330" height="6" rx="3" fill="#2A3344"/>
-  <rect x="210" y="${l.y+52}" width="0" height="6" rx="3" fill="#EC7000"><animate attributeName="width" values="0;330;330" keyTimes="0;.8;1" dur="${4+i*0.7}s" begin="${i*0.4}s" repeatCount="indefinite"/></rect>`;
-});
-s += `<circle cx="80" cy="250" r="38" fill="#EC7000"/>
-<circle cx="80" cy="238" r="11" fill="#121826"/>
-<path d="M60 268 a20 16 0 0 1 40 0" fill="#121826"/>
-<text x="80" y="318" text-anchor="middle" fill="#F7F5F0" font-family="Space Grotesk,Arial" font-weight="600" font-size="16">Você decide</text>
-<text x="80" y="338" text-anchor="middle" fill="#C9D1E0" font-family="Inter,Arial" font-size="13">e revisa</text>`;
-svg.innerHTML = s;
+const SPEED=[3.0,3.8,3.3,2.6];
+const at=(id,k)=>{ const pth=paths[id], L=pth.getTotalLength(); return pth.getPointAtLength(Math.max(0,Math.min(1,k))*L); };
+const seg=(t,a,b)=>(t-a)/(b-a);
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function put(c,p){ c.setAttribute("cx",p.x); c.setAttribute("cy",p.y); }
+function hide(c){ c.setAttribute("cx",-20); c.setAttribute("cy",-20); }
+function active(id,on){ const n=nodes[id]; if(!n) return; if(n.r){ n.r.setAttribute("stroke",on?"#EC7000":"#2A3344"); } if(n.glow){ n.glow.setAttribute("opacity",on?1:0); } }
+let lastStep=-1;
+function frame(t){
+  packets.forEach(hide);
+  ["dem","def","orq","l0","l1","l2","l3","rev","prod","mon"].forEach(id=>active(id,false));
+  check.setAttribute("opacity",0);
+  if(t<1.2){ active("dem",true); put(packets[0],at("dem_def",ease(seg(t,0.2,1.2)))); }
+  else if(t<2.4){ active("def",true); put(packets[0],at("def_orq",ease(seg(t,1.4,2.4)))); }
+  else if(t<3.4){ active("orq",true); for(let i=0;i<4;i++) put(packets[i],at("orq_l"+i,ease(seg(t,2.4,3.4)))); }
+  if(t>=3.4 && t<7.6){ for(let i=0;i<4;i++){ const k=Math.min(1,(t-3.4)/SPEED[i]); active("l"+i,k<1); } }
+  for(let i=0;i<4;i++){ const k=t<3.4?0:Math.min(1,(t-3.4)/SPEED[i]); bars[i].setAttribute("width",(t>=11.2?Math.max(0,1-(t-11.2)/1.2):k)*206); }
+  if(t>=6.6 && t<7.6){ for(let i=0;i<4;i++) put(packets[i],at("l_rev"+i,ease(seg(t,6.6,7.6)))); }
+  if(t>=7.6 && t<9.4){ active("rev",true); if(t>8.3) check.setAttribute("opacity",1); }
+  if(t>=8.6 && t<9.4){ check.setAttribute("opacity",1); put(packets[4],at("rev_prod",ease(seg(t,8.6,9.4)))); }
+  if(t>=9.4 && t<11.2){ active("prod",true); put(packets[4],at("prod_mon",ease(seg(t,10.2,11.2)))); if(t>=10.2) active("mon",true); }
+  if(t>=11.2){ active("mon",true); put(packets[5],at("mon_dem",ease(seg(t,11.2,12.8)))); }
+  let si=0; STEPS.forEach((s,i)=>{ if(t>=s.t) si=i; });
+  if(si!==lastStep){ lastStep=si; cap.textContent=STEPS[si].cap; stepEl.textContent=`${si+1}/7`; }
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){ frame(8.0); cap.textContent="Agentes trabalham em paralelo; as decisões continuam com as pessoas"; stepEl.textContent="Fluxo"; }
+else {
+  let t0=performance.now(), visible=true;
+  new IntersectionObserver(e=>{ visible=e[0].isIntersecting; }).observe(svg);
+  const loop=now=>{ if(visible && !document.hidden) frame(((now-t0)/1000)%T); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+}
 }
 </script>
 </body>
