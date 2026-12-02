@@ -623,7 +623,7 @@ const P={
   def_orq:"M126 178 L182 178",
   orq_l:[68,148,228,308].map(y=>`M262 178 C 292 178, 294 ${y}, 326 ${y}`),
   l_rev:[68,148,228,308].map(y=>`M580 ${y} H584 Q592 ${y} 592 ${y+8} V404 Q592 418 578 418 H510`),
-  rev_prod:"M440 432 C 420 452, 404 466, 386 468",
+  rev_prod:"M438 420 H 330 Q 316 420 316 432 V 438",
   prod_mon:"M244 470 L190 470",
   mon_dem:"M40 462 C 10 462, 10 54, 16 54 L 18 54"
 };
@@ -700,10 +700,10 @@ const agents=AG.map((a,i)=>{
 // revisão humana com o "diff" aprovado
 person("rev",470,418,"Você revisa e aprova");
 const diff=el("g",{opacity:0});
-el("rect",{x:330,y:372,width:96,height:44,rx:9,fill:"#0F1520",stroke:LINE},diff);
-txt(diff,342,390,"+128",{fill:"#7FD29B","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
-txt(diff,382,390,"−14",{fill:"#FF8A80","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
-txt(diff,342,406,"4 arquivos",{fill:MUTED,"font-size":10.5});
+el("rect",{x:330,y:364,width:96,height:44,rx:9,fill:"#0F1520",stroke:LINE},diff);
+txt(diff,342,382,"+128",{fill:"#7FD29B","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
+txt(diff,382,382,"−14",{fill:"#FF8A80","font-family":"Space Grotesk,Arial","font-weight":700,"font-size":12});
+txt(diff,342,398,"4 arquivos",{fill:MUTED,"font-size":10.5});
 const badge=el("g",{opacity:0});
 el("circle",{cx:494,cy:394,r:11,fill:"#F7F5F0"},badge);
 el("path",{d:"M488 394 l4 4 l8 -9",fill:"none",stroke:"#121826","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"},badge);
