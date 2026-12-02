@@ -136,6 +136,22 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .commit .btn.dark{background:var(--night);color:var(--paper)}
 @media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
 
+
+/* clips */
+.clips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.clipbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:inherit;font:600 15px var(--display);cursor:pointer;text-align:left}
+.clipbtn .pl{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--night);font-size:13px;flex:none}
+.clipbtn small{font:500 13px var(--text);opacity:.75;white-space:nowrap}
+.clipbtn[aria-expanded=true]{background:var(--accent);color:var(--night)}
+.clipbtn[aria-expanded=true] .pl{background:var(--night);color:var(--accent)}
+.clipbox{margin-top:16px;max-width:760px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.clipbox .vid{position:relative;aspect-ratio:16/9}
+.clipbox .vid>div,.clipbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clipbox .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--night2);color:var(--soft);font-size:13px}
+.clipbox .meta b{color:var(--paper);font-weight:600}
+.clipbox .again{background:none;border:0;color:var(--accent);font:600 13px var(--text);cursor:pointer;padding:0}
+#numeros .clips,#papel .clips{margin-top:28px}
+#papel .clipbox .meta,#numeros .clipbox .meta{background:var(--night)}
 footer{background:var(--night);color:var(--soft);padding:56px 0;font-size:14px}
 footer h3{font-size:16px;color:var(--paper);margin-bottom:14px}
 footer ol{padding-left:18px;display:grid;gap:6px;max-width:900px}
@@ -189,6 +205,7 @@ footer .fine{margin-top:28px;color:#7a8291}
       <div class="stat"><b data-count="65">65%</b><span>dos desenvolvedores já usam agentes de código</span><small>Stack Overflow, 2026</small></div>
       <div class="stat"><b data-count="18" data-prefix="+">+18%</b><span>de vagas de engenharia de software nos EUA em um ano</span><small>Indeed, via Tech With Tim</small></div>
     </div>
+    <div class="clips" data-clips="dados"></div>
   </div>
 </section>
 
@@ -212,6 +229,7 @@ footer .fine{margin-top:28px;color:#7a8291}
       <button type="button" data-mode="agora" aria-pressed="true">Agora</button>
     </div>
     <div class="ba" id="ba"></div>
+    <div class="clips" data-clips="dirigir,julgamento,sintese"></div>
   </div>
 </section>
 
@@ -258,10 +276,10 @@ footer .fine{margin-top:28px;color:#7a8291}
     <ol>
       <li><a href="https://www.youtube.com/watch?v=v5FYtD1hy6w">The New Job of a Software Engineer (It’s Not Writing Code), Tech With Tim, nov. 2026</a>: dados de Google, JetBrains, Stack Overflow e Indeed.</li>
       <li><a href="https://www.youtube.com/watch?v=djDt8J2_YVs">Boris Cherny, criador do Claude Code, no Computer History Museum, set. 2026</a></li>
-      <li><a href="https://www.youtube.com/watch?v=eBUyTS7SzV4">The New Physics of Business, Garry Tan, Y Combinator, 2026</a></li>
-      <li>Andrej Karpathy, “Software Is Changing (Again)”, YC AI Startup School, junho de 2025</li>
+      <li><a href="https://www.youtube.com/watch?v=eBUyTS7SzV4">Every company should have a Brain, Garry Tan (Y Combinator), AI Engineer, jul. 2026</a></li>
+      <li><a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ">Software Is Changing (Again), Andrej Karpathy, YC AI Startup School, jun. 2025</a></li>
     </ol>
-    <p class="fine">Página feita para uso interno do time. Os vídeos pertencem aos seus autores e são exibidos pelo player do YouTube.</p>
+    <p class="fine">Página feita para uso interno do time. Os vídeos pertencem aos seus autores e são exibidos pelo player do YouTube, com legenda traduzida automaticamente.</p>
   </div>
 </footer>
 
@@ -275,17 +293,29 @@ const ERAS = [
   {id:"nos", name:"Nosso time"}
 ];
 const EVENTS = [
-  {era:"mao", when:"2013", title:"Cada linha escrita por uma pessoa", text:"Garry Tan, hoje presidente da Y Combinator, conta que na época produzia cerca de 14 linhas úteis de código por dia.", why:"O limite de qualquer time era o tempo de digitar, testar e revisar. Mais entrega exigia mais gente.", src:"Garry Tan, The New Physics of Business"},
+  {era:"mao", when:"2013", clips:"garry400", title:"Cada linha escrita por uma pessoa", text:"Garry Tan, hoje presidente da Y Combinator, conta que na época produzia cerca de 14 linhas úteis de código por dia.", why:"O limite de qualquer time era o tempo de digitar, testar e revisar. Mais entrega exigia mais gente.", src:"Garry Tan, “Every company should have a Brain”, AI Engineer, 2026"},
   {era:"assist", when:"2021", title:"A IA começa a completar o código", text:"Assistentes dentro do editor passam a sugerir a próxima linha ou a próxima função enquanto a pessoa digita.", why:"A pessoa ainda escreve tudo, só que mais rápido. O jeito de trabalhar continua o mesmo."},
   {era:"assist", when:"Nov. 2022", title:"Conversar com a IA vira hábito", text:"Os chats de IA se popularizam. Desenvolvedores passam a pedir trechos de código, explicações e correções em linguagem natural.", why:"Pela primeira vez, descrever o que se quer passa a ser uma forma de produzir código."},
-  {era:"agentes", when:"2025", title:"Agentes saem do chat e passam a agir", text:"Ferramentas como o Claude Code leem o projeto, editam arquivos, rodam testes e corrigem os próprios erros a partir de um objetivo.", why:"A IA deixa de responder perguntas e passa a executar tarefas. O papel humano começa a mudar de quem faz para quem dirige."},
-  {era:"agentes", when:"Mai. 2025", title:"O mercado de vagas chega ao fundo", text:"As vagas de desenvolvimento de software nos EUA atingem o ponto mais baixo e, a partir daí, voltam a subir.", why:"As empresas não pararam de contratar engenheiros. Passaram a contratar outro perfil.", src:"Indeed, via Tech With Tim"},
-  {era:"agentes", when:"Jun. 2025", title:"“Software 3.0”: o prompt vira programa", text:"Andrej Karpathy descreve a nova fase do software, em que se programa dando instruções em linguagem natural.", why:"Ganha força a ideia de que a habilidade central é explicar com clareza o que se quer construir.", src:"YC AI Startup School"},
-  {era:"agentes", when:"2026", title:"Times de agentes trabalhando em paralelo", text:"75% do código novo do Google já vem da IA, e 65% dos desenvolvedores usam agentes. Um engenheiro coordena vários agentes ao mesmo tempo: um corrige, outro testa, outro documenta.", why:"O gargalo deixa de ser escrever e passa a ser decidir o que construir, revisar e responder pelo resultado.", src:"Google, JetBrains e Stack Overflow, via Tech With Tim"},
-  {era:"agentes", when:"Set. 2026", title:"“Como ter um jetpack”", text:"Boris Cherny, criador do Claude Code, prevê que em cerca de um ano qualquer pessoa vai conseguir programar tão bem quanto ele.", why:"Para ele, curiosidade, julgamento e responsabilidade passam a valer mais que domínio de código, e isso não depende de senioridade.", src:"Computer History Museum"},
+  {era:"agentes", when:"2025", clips:"ironman", title:"Agentes saem do chat e passam a agir", text:"Ferramentas como o Claude Code leem o projeto, editam arquivos, rodam testes e corrigem os próprios erros a partir de um objetivo.", why:"A IA deixa de responder perguntas e passa a executar tarefas. O papel humano começa a mudar de quem faz para quem dirige."},
+  {era:"agentes", when:"Mai. 2025", clips:"vagas", title:"O mercado de vagas chega ao fundo", text:"As vagas de desenvolvimento de software nos EUA atingem o ponto mais baixo e, a partir daí, voltam a subir.", why:"As empresas não pararam de contratar engenheiros. Passaram a contratar outro perfil.", src:"Indeed, via Tech With Tim"},
+  {era:"agentes", when:"Jun. 2025", clips:"sw3", title:"“Software 3.0”: o prompt vira programa", text:"Andrej Karpathy descreve a nova fase do software, em que se programa dando instruções em linguagem natural.", why:"Ganha força a ideia de que a habilidade central é explicar com clareza o que se quer construir.", src:"YC AI Startup School"},
+  {era:"agentes", when:"2026", clips:"dados,garryyc", title:"Times de agentes trabalhando em paralelo", text:"75% do código novo do Google já vem da IA, e 65% dos desenvolvedores usam agentes. Um engenheiro coordena vários agentes ao mesmo tempo: um corrige, outro testa, outro documenta.", why:"O gargalo deixa de ser escrever e passa a ser decidir o que construir, revisar e responder pelo resultado.", src:"Google, JetBrains e Stack Overflow, via Tech With Tim"},
+  {era:"agentes", when:"Set. 2026", clips:"jetpack", title:"“Como ter um jetpack”", text:"Boris Cherny, criador do Claude Code, prevê que em cerca de um ano qualquer pessoa vai conseguir programar tão bem quanto ele.", why:"Para ele, curiosidade, julgamento e responsabilidade passam a valer mais que domínio de código, e isso não depende de senioridade.", src:"Computer History Museum"},
   {era:"nos", when:"Agora", title:"Nosso time começa o IA First", text:"Um método para trazer agentes para o trabalho de engenharia com segurança, governança e medição de resultado.", why:"Quem aprende a dirigir agentes primeiro define o padrão para o resto da organização.", now:true},
   {era:"nos", when:"Próximas 2 semanas", title:"Cada pessoa delega uma tarefa real", text:"Uma tarefa recorrente, uma ferramenta aprovada, um resultado compartilhado com o time.", why:"A mudança de cultura começa pequena e concreta, e é medida desde o primeiro dia.", now:true}
 ];
+const CLIPS = {
+  garry400:   {id:"eBUyTS7SzV4", start:92,   end:155,  label:"Garry Tan: de 14 linhas por dia a 400x", src:"Garry Tan, AI Engineer, 2026"},
+  garryyc:    {id:"eBUyTS7SzV4", start:472,  end:513,  label:"Garry Tan: quem não programa vira gestor de agentes", src:"Garry Tan, AI Engineer, 2026"},
+  sw3:        {id:"LCEmiRjPEtQ", start:173,  end:268,  label:"Karpathy: o prompt vira programa", src:"Andrej Karpathy, YC AI Startup School, 2025"},
+  ironman:    {id:"LCEmiRjPEtQ", start:1665, end:1741, label:"Karpathy: ampliar a pessoa antes de substituí-la", src:"Andrej Karpathy, YC AI Startup School, 2025"},
+  vagas:      {id:"v5FYtD1hy6w", start:114,  end:132,  label:"Tech With Tim: as vagas voltaram a subir", src:"Tech With Tim, 2026"},
+  dados:      {id:"v5FYtD1hy6w", start:0,    end:132,  label:"Tech With Tim: os números de 2026", src:"Tech With Tim, 2026"},
+  jetpack:    {id:"djDt8J2_YVs", start:2044, end:2103, label:"Boris Cherny: “como ter um jetpack”", src:"Boris Cherny, Computer History Museum, 2026"},
+  julgamento: {id:"djDt8J2_YVs", start:3700, end:3774, label:"Boris Cherny: curiosidade e julgamento", src:"Boris Cherny, Computer History Museum, 2026"},
+  dirigir:    {id:"v5FYtD1hy6w", start:144,  end:232,  label:"Tech With Tim: dirigir e dividir o trabalho", src:"Tech With Tim, 2026"},
+  sintese:    {id:"v5FYtD1hy6w", start:651,  end:669,  label:"Tech With Tim: o novo trabalho em 20 segundos", src:"Tech With Tim, 2026"}
+};
 const BA = {
   antes:[
     {t:"Executar", d:"Receber a tarefa pronta e escrever o código linha a linha."},
@@ -312,6 +342,7 @@ tl.insertAdjacentHTML("beforeend", EVENTS.map((e,i)=>`
     <h3>${esc(e.title)}</h3>
     <p>${esc(e.text)}</p>
     <details><summary>Por que importa</summary><p>${esc(e.why)}</p></details>
+    ${e.clips?`<div class="clips" data-clips="${e.clips}"></div>`:""}
     ${e.src?`<p class="src">Fonte: ${esc(e.src)}</p>`:""}
   </article>`).join(""));
 
@@ -368,6 +399,71 @@ const io = new IntersectionObserver(entries=>{
   });
 },{threshold:.2});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+
+// ---------- trechos de vídeo em cada tópico ----------
+const dur = c => { const t=c.end-c.start, m=Math.floor(t/60), x=t%60; return m? `${m} min${x?` ${x} s`:""}` : `${x} s`; };
+document.querySelectorAll("[data-clips]").forEach(h=>{
+  h.innerHTML = h.dataset.clips.split(",").map(k=>{ const c=CLIPS[k]; return `<button type="button" class="clipbtn" data-clip="${k}" aria-expanded="false"><span class="pl" aria-hidden="true">▶</span>${esc(c.label)} <small>${dur(c)}</small></button>`; }).join("");
+});
+let apiP=null, active=null;
+function loadApi(){
+  if(apiP) return apiP;
+  apiP = new Promise(res=>{ window.onYouTubeIframeAPIReady=()=>res(); const t=document.createElement("script"); t.src="https://www.youtube.com/iframe_api"; document.head.appendChild(t); });
+  return apiP;
+}
+function closeActive(){
+  if(!active) return;
+  clearInterval(active.timer); try{ active.player.destroy(); }catch(_){}
+  active.box.remove(); active.btn.setAttribute("aria-expanded","false"); active=null;
+}
+function legendaPt(pl, st){
+  if(Date.now()-st.last<1400) return; st.last=Date.now();
+  try{
+    if(st.n++===0) pl.loadModule("captions");
+    const cur=pl.getOption("captions","track")||{};
+    if((cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) || /^pt/.test(cur.languageCode||"")) return;
+    const list=pl.getOption("captions","tracklist")||[];
+    if(!list.length){ pl.loadModule("captions"); return; }
+    const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
+    if(/^pt/.test(base.languageCode)) pl.setOption("captions","track",{languageCode:base.languageCode});
+    else pl.setOption("captions","track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
+    pl.setOption("captions","fontSize",1);
+  }catch(_){}
+}
+async function openClip(btn){
+  const k=btn.dataset.clip, c=CLIPS[k];
+  if(active && active.btn===btn){ closeActive(); return; }
+  closeActive();
+  const holder=btn.parentElement;
+  const box=document.createElement("div"); box.className="clipbox";
+  const vid=document.createElement("div"); vid.className="vid";
+  const slot=document.createElement("div"); vid.appendChild(slot);
+  const meta=document.createElement("div"); meta.className="meta";
+  meta.innerHTML=`<span><b></b> · <span class="s"></span></span><span class="st">Carregando…</span>`;
+  meta.querySelector("b").textContent=c.label; meta.querySelector(".s").textContent=c.src;
+  box.append(vid,meta); holder.after(box);
+  btn.setAttribute("aria-expanded","true");
+  const me={btn,box,player:null,timer:null}; active=me;
+  await loadApi();
+  if(active!==me) return;
+  const st={n:0,last:0}, status=meta.querySelector(".st");
+  const playAgain=()=>{ me.player.seekTo(c.start,true); me.player.playVideo(); };
+  me.player=new YT.Player(slot,{width:"100%",height:"100%",videoId:c.id,
+    playerVars:{start:c.start,end:c.end,autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:"pt",hl:"pt-BR"},
+    events:{
+      onStateChange:e=>{
+        if(e.data===1){ legendaPt(me.player,st); status.textContent="Legenda em português"; }
+        if(e.data===0){ status.innerHTML=""; const b=document.createElement("button"); b.className="again"; b.textContent="↺ Ver de novo"; b.onclick=playAgain; status.appendChild(b); }
+      },
+      onError:e=>{ status.textContent=`O YouTube recusou este trecho (erro ${e.data}).`; }
+    }});
+  me.timer=setInterval(()=>{ try{
+    if(me.player.getPlayerState()===1){ legendaPt(me.player,st); if(me.player.getCurrentTime()>=c.end-0.2){ me.player.pauseVideo(); status.innerHTML=""; const b=document.createElement("button"); b.className="again"; b.textContent="↺ Ver de novo"; b.onclick=playAgain; status.appendChild(b); } }
+  }catch(_){} },400);
+  box.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"nearest"});
+}
+document.addEventListener("click",e=>{ const b=e.target.closest(".clipbtn"); if(b) openClip(b); });
 
 // hero diagram: a person dispatching tasks to four agent lanes
 const svg = document.getElementById("heroSvg");
