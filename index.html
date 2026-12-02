@@ -41,7 +41,7 @@ body{background:var(--dark);color:var(--light);font:17px/1.5 Inter,Arial,sans-se
   <div id="player"></div>
   <div class="card" id="card">
     <p class="eyebrow" id="cEye">IA First · GPM Gestão Integrada</p>
-    <h1 id="cTitle">O trabalho do engenheiro mudou.</h1>
+    <h1 id="cTitle">O esforço de criar produtos digitais mudou.</h1>
     <div class="rule"></div>
     <p class="sub" id="cSub">4 trechos com legenda em português, cerca de 6 minutos. Clique em começar.</p>
     <button class="go" id="go">▶ Começar</button>
@@ -61,12 +61,12 @@ body{background:var(--dark);color:var(--light);font:17px/1.5 Inter,Arial,sans-se
 {
 // Sequência: cartão de título (4 s) seguido do trecho. Tempos em segundos.
 const SEQ = [
-  {eye:"Vídeo 1 · Boris Cherny, criador do Claude Code", title:"“É como ter um jetpack.”", sub:"Computer History Museum, setembro de 2026", id:"djDt8J2_YVs", start:2044, end:2103, key:"Vários agentes trabalhando ao mesmo tempo: toda ideia vira algo construído."},
+  {eye:"Vídeo 1 · Boris Cherny, criador do Claude Code", title:"O trabalho ficou divertido.", sub:"Computer History Museum, setembro de 2026", id:"djDt8J2_YVs", start:2044, end:2103, key:"Vários agentes trabalhando ao mesmo tempo: toda ideia vira algo construído."},
   {eye:"Vídeo 1 · Boris Cherny", title:"O que importa agora: curiosidade e julgamento.", sub:"Computer History Museum, setembro de 2026", id:"djDt8J2_YVs", start:3700, end:3774, key:"Programar deixa de ser o diferencial. Curiosidade, julgamento e responsabilidade passam a ser."},
   {eye:"Vídeo 2 · Os números", title:"75% do código novo do Google já vem da IA.", sub:"The New Job of a Software Engineer · Tech With Tim", id:"v5FYtD1hy6w", start:0, end:132, key:"A IA escreve cada vez mais código, e as empresas seguem contratando engenheiros: o trabalho mudou."},
   {eye:"Vídeo 2 · O novo papel", title:"Decidir, dirigir, conferir e responder pelo resultado.", sub:"The New Job of a Software Engineer · Tech With Tim", id:"v5FYtD1hy6w", start:651, end:669, key:"O novo trabalho: decidir o que construir, dirigir os agentes, conferir e responder pelo resultado."}
 ];
-const END = {eye:"IA First", title:"A pergunta não é se vamos mudar. É quão rápido.", sub:"Fim dos trechos."};
+const END = {eye:"IA First", title:"A pergunta não é se vamos mudar. É quão rápido.", sub:""};
 const CARD_MS = 10000; // tempo de cada tela de título
 
 const $ = id => document.getElementById(id);
@@ -76,7 +76,7 @@ let player=null, ready=false, idx=-1, cardTimer=null, paused=false, inCard=false
 
 function setSteps(){ [...stepsEl.children].forEach((s,i)=>{ s.className = i<idx?"done":i===idx?"now":""; }); }
 function showCard(c, withButton){
-  $("cEye").textContent=c.eye; $("cTitle").textContent=c.title; $("cSub").textContent=c.sub;
+  $("cEye").textContent=c.eye; $("cTitle").textContent=c.title; $("cSub").textContent=c.sub; $("cSub").style.display=c.sub?"":"none";
   $("go").style.display = withButton?"":"none";
   card.classList.remove("hidden");
 }
@@ -101,7 +101,7 @@ function go(i){
   if (player && ready) player.pauseVideo();
   idx=i; setSteps(); $("key").classList.add("hidden");
   if (idx>=SEQ.length){ showCard(END,false); label.textContent="Fim"; timer.style.width="0"; return; }
-  if (idx<0){ idx=-1; showCard({eye:"IA First · GPM Gestão Integrada",title:"O trabalho do engenheiro mudou.",sub:"4 trechos com legenda em português, cerca de 6 minutos. Clique em começar."},true); label.textContent="Pronto para começar"; return; }
+  if (idx<0){ idx=-1; showCard({eye:"IA First · GPM Gestão Integrada",title:"O esforço de criar produtos digitais mudou.",sub:"4 trechos com legenda em português, cerca de 6 minutos. Clique em começar."},true); label.textContent="Pronto para começar"; return; }
   const s=SEQ[idx];
   showCard(s,false);
   label.textContent=`Trecho ${idx+1} de ${SEQ.length} · ${fmt(s.start)} a ${fmt(s.end)}`;
