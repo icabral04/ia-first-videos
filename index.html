@@ -499,11 +499,13 @@ function drawChart(){
   if(projBox.checked) g+=`<path d="M${X(b.d)} ${Y(b.h)} L${X(PROJ.d)} ${Y(PROJ.h)}" stroke="#EC7000" stroke-width="3" stroke-dasharray="7 6" fill="none"/>`;
   const pts=projBox.checked?[...PTS,PROJ]:PTS;
   pts.forEach((p,i)=>{
-    const px=X(p.d), py=Y(p.h), isP=p===PROJ, left=px>W-150;
+    const px=X(p.d), py=Y(p.h), isP=p===PROJ;
     g+=`<circle cx="${px}" cy="${py}" r="7" fill="${isP?"#F7F5F0":"#121826"}" stroke="${isP?"#EC7000":"#121826"}" stroke-width="3"/>`;
-    const tx=left?px-12:px+12, anc=left?"end":"start";
-    g+=`<text x="${tx}" y="${py-14}" text-anchor="${anc}" font-family="Space Grotesk,Arial" font-weight="700" font-size="${narrow?16:20}" fill="${isP?"#EC7000":"#121826"}">${p.label}</text>`;
-    if(!narrow) g+=`<text x="${tx}" y="${py+24}" text-anchor="${anc}" font-family="Inter,Arial" font-size="12" fill="#4A5568">${p.sub}</text>`;
+    // o primeiro ponto tem o rótulo abaixo e à direita (a linha sobe); os demais ficam à esquerda do ponto
+    const first=i===0, lx=first?px+14:px-12, la=first?"start":"end";
+    const ly=first?py+22:py+6, sy=first?py+38:py+24;
+    g+=`<text x="${lx}" y="${ly}" text-anchor="${la}" font-family="Space Grotesk,Arial" font-weight="700" font-size="${narrow?16:20}" fill="${isP?"#EC7000":"#121826"}">${p.label}</text>`;
+    if(!narrow) g+=`<text x="${lx}" y="${sy}" text-anchor="${la}" font-family="Inter,Arial" font-size="12" fill="#4A5568">${p.sub}</text>`;
   });
   svgC.setAttribute("viewBox",`0 0 ${W} ${H}`);
   svgC.innerHTML=g;
