@@ -119,14 +119,26 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .pillar{border:1px solid var(--line);border-radius:16px;padding:32px;background:var(--night2)}
 .pillar h3{font-size:26px;color:var(--paper)}
 .pillar p{margin-top:10px}
-.waves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:48px;counter-reset:w}
-.wave{position:relative;padding:22px 18px 0 0}
-.wave::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--line)}
-.wave.cur::before{background:var(--accent)}
-.wave b{font:700 18px var(--display);color:var(--paper);display:block}
-.wave span{font-size:15px;color:var(--soft);display:block;margin-top:6px}
-.wave.cur b{color:var(--accent)}
-@media(max-width:900px){.pillars{grid-template-columns:minmax(0,1fr)}.waves{grid-template-columns:minmax(0,1fr)}.wave{padding:16px 0 16px 22px}.wave::before{top:0;bottom:0;left:0;right:auto;width:6px;height:auto}}
+.phase{display:flex;gap:12px;flex-wrap:wrap;margin-top:48px}
+.ph{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font:600 14px var(--display)}
+.ph.done{background:var(--accent);color:var(--night)}
+.ph.now{border:1.5px solid var(--accent);color:var(--paper)}
+.ph.now i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.waves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:24px}
+.wave{position:relative;padding:22px 16px 18px;border-radius:14px;background:var(--night2);border:1px solid var(--line)}
+.wave::before{content:"";position:absolute;top:0;left:16px;right:16px;height:5px;border-radius:0 0 4px 4px;background:var(--line)}
+.wave.done::before{background:var(--accent)}
+.wave.cur{border-color:var(--accent)}
+.wave.cur::before{background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 16px);background-size:32px 5px;animation:march 1s linear infinite}
+@keyframes march{to{background-position:32px 0}}
+.wave em{display:block;font:600 12.5px var(--display);font-style:normal;color:var(--accent)}
+.wave.done em::before{content:"✓ "}
+.wave b{display:block;font:700 18px/1.2 var(--display);color:var(--paper);margin-top:8px}
+.wave span{display:block;font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:8px}
+@media(max-width:1100px){.waves{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.waves{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pillars{grid-template-columns:minmax(0,1fr)}}
 
 /* commit */
 .commit{background:var(--accent);color:var(--night)}
@@ -351,12 +363,17 @@ footer .fine{margin-top:28px;color:#7a8291}
       <div class="pillar reveal"><h3>Método</h3><p>Um ciclo de desenvolvimento em seis fases, do foco no problema à observabilidade em produção, com a IA em cada etapa.</p></div>
       <div class="pillar reveal"><h3>Ferramentas</h3><p>Ferramentas de IA aprovadas, ligadas a cada fase do método. Nada entra sem passar pela governança.</p></div>
     </div>
-    <div class="waves" aria-label="Etapas de adoção">
-      <div class="wave cur"><b>Piloto</b><span>Nosso time testa e ajusta o método</span></div>
-      <div class="wave"><b>Onda 1</b><span>Primeiros times vizinhos</span></div>
-      <div class="wave"><b>Onda 2</b><span>Expansão para mais times</span></div>
-      <div class="wave"><b>Onda 3</b><span>Toda a comunidade de tecnologia</span></div>
-      <div class="wave"><b>Onda 4</b><span>Toda a área</span></div>
+    <div class="phase">
+      <span class="ph done">✓ Fase de construção concluída</span>
+      <span class="ph now"><i></i> Fase de sustentação e medição em andamento</span>
+    </div>
+    <div class="waves" aria-label="Jornada piloto: 4 de 6 ondas concluídas">
+      <div class="wave done"><em>Onda 1 · Concluída</em><b>Piloto em uma squad</b><span>Validar o modelo de trabalho com agentes em um time real, com escopo controlado.</span></div>
+      <div class="wave done"><em>Onda 2 · Concluída</em><b>Agente de memória da squad</b><span>Atividades, repositórios e decisões de arquitetura numa memória persistente, consultada pelo agente.</span></div>
+      <div class="wave done"><em>Onda 3 · Concluída</em><b>Harness de agentes</b><span>O ambiente que padroniza contexto, ferramentas, regras e governança dos agentes.</span></div>
+      <div class="wave done"><em>Onda 4 · Concluída</em><b>Harness em todas as squads</b><span>O harness levado a todos os times, com padrões comuns e apoio na adoção.</span></div>
+      <div class="wave cur"><em>Onda 5 · Em andamento</em><b>Cadência e gestão do conhecimento</b><span>Rituais de acompanhamento e troca de aprendizados, agentes e boas práticas.</span></div>
+      <div class="wave cur"><em>Onda 6 · Em andamento</em><b>Indicadores de tecnologia</b><span>Medir o impacto em velocidade, qualidade e eficiência para orientar as próximas decisões.</span></div>
     </div>
   </div>
 </section>
@@ -404,7 +421,7 @@ const EVENTS = [
   {era:"agentes", when:"Jun. 2025", clips:"sw3", title:"“Software 3.0”: o prompt vira programa", text:"Andrej Karpathy descreve a nova fase do software, em que se programa dando instruções em linguagem natural.", why:"Ganha força a ideia de que a habilidade central é explicar com clareza o que se quer construir.", src:"YC AI Startup School"},
   {era:"agentes", when:"2026", clips:"dados,garryyc", title:"Times de agentes trabalhando em paralelo", text:"75% do código novo do Google já vem da IA, e 65% dos desenvolvedores usam agentes. Um engenheiro coordena vários agentes ao mesmo tempo: um corrige, outro testa, outro documenta.", why:"O gargalo deixa de ser escrever e passa a ser decidir o que construir, revisar e responder pelo resultado.", src:"Google, JetBrains e Stack Overflow, via Tech With Tim"},
   {era:"agentes", when:"Set. 2026", clips:"jetpack", title:"“Como ter um jetpack”", text:"Boris Cherny, criador do Claude Code, prevê que em cerca de um ano qualquer pessoa vai conseguir programar tão bem quanto ele.", why:"Para ele, curiosidade, julgamento e responsabilidade passam a valer mais que domínio de código, e isso não depende de senioridade.", src:"Computer History Museum"},
-  {era:"nos", when:"Agora", title:"Nosso time começa o AI First", text:"Um método para trazer agentes para o trabalho de engenharia com segurança, governança e medição de resultado.", why:"Quem aprende a dirigir agentes primeiro define o padrão para o resto da organização.", now:true}
+  {era:"nos", when:"Agora", title:"Nosso time no AI First: 4 de 6 ondas concluídas", text:"Já validamos o modelo, criamos a memória persistente da squad e levamos o harness de agentes a todas as squads. Agora, cadência e indicadores.", why:"Quem aprende a dirigir agentes primeiro define o padrão para o resto da organização, e nós já estamos fazendo isso.", now:true}
 ];
 const CLIPS = {
   garry400:   {id:"eBUyTS7SzV4", start:92,   end:155,  label:"Garry Tan: de 14 linhas por dia a 400x", src:"Garry Tan, AI Engineer, 2026"},
