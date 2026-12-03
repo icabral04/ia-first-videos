@@ -185,6 +185,25 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 @media(max-width:960px){#futuro .grid2{grid-template-columns:minmax(0,1fr)}.banks{grid-template-columns:minmax(0,1fr)}.bridge{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.chart{height:300px}.fact{grid-template-columns:minmax(0,1fr);gap:4px}}
 
+
+/* resultados do piloto */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:44px}
+.kpi{background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:26px 20px;display:flex;flex-direction:column}
+.kpi b{font:700 clamp(32px,3.4vw,46px)/1 var(--display);color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.kpi .kl{display:block;margin-top:14px;font:600 16px/1.3 var(--display);color:var(--paper)}
+.kpi .kd{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--soft)}
+.demo{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--accent);color:var(--night);border-radius:16px;padding:clamp(22px,3vw,34px)}
+.demo-t{font:700 clamp(22px,2.2vw,28px)/1.15 var(--display);color:var(--night)!important}
+.demo-d{margin-top:8px;font-size:16px;color:var(--night)!important}
+.roles{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.roles li{background:var(--night);color:var(--paper);border-radius:999px;padding:8px 14px;font:600 14px var(--display)}
+.kpinote{margin-top:18px;font-size:13px;color:#8a93a6!important;max-width:80ch}
+.herostat{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--soft)}
+.herostat b{font:700 16px var(--display);color:var(--accent)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
+
 /* clips */
 .clips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .clipbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:inherit;font:600 15px var(--display);cursor:pointer;text-align:left}
@@ -233,6 +252,7 @@ footer .fine{margin-top:28px;color:#7a8291}
       <a href="#numeros">Números</a>
       <a href="#linha">Linha do tempo</a>
       <a href="#futuro">Para onde vamos</a>
+      <a href="#piloto">Nosso piloto</a>
       <a href="#papel">Novo papel</a>
       <a href="#caminho">Nosso caminho</a>
     </div>
@@ -246,6 +266,7 @@ footer .fine{margin-top:28px;color:#7a8291}
       <p class="kicker">O esforço de criar produtos digitais mudou.</p>
       <h1>E se o seu próximo projeto de 6 meses levasse <em>6 semanas?</em></h1>
       <p class="sub">Em poucos anos, passamos de escrever cada linha de código a dirigir vários agentes trabalhando ao mesmo tempo. Esta página mostra os dados, como chegamos aqui e para onde o nosso time vai.</p>
+      <a class="herostat" href="#piloto"><b>−36,9%</b> no lead time de features no nosso piloto →</a>
       <div class="ctas">
         <a class="btn primary" href="#linha">Ver a linha do tempo ↓</a>
         <a class="btn ghost" href="videos/">▶ Assistir os trechos (6 min)</a>
@@ -339,6 +360,31 @@ footer .fine{margin-top:28px;color:#7a8291}
       <p>O que ainda fica com as pessoas: <b>julgamento</b>. Onde não há feedback claro e rápido, os agentes ainda decidem pior que especialistas humanos.<small>É exatamente aí que o nosso time vira diferencial. Fonte: METR, nov. 2026.</small></p>
       <a class="btn primary" href="#papel">Ver o novo papel →</a>
     </div>
+  </div>
+</section>
+
+<section class="band dark" id="piloto">
+  <div class="wrap">
+    <p class="kicker">E aqui dentro?</p>
+    <h2 class="reveal">No nosso piloto, isso já é realidade.</h2>
+    <p class="lead">Resultados da squad que conduz o laboratório, depois das quatro primeiras ondas.</p>
+    <div class="kpis">
+      <div class="kpi reveal"><b data-to="-36.9">−36,9%</b><span class="kl">Lead time de feature</span><span class="kd">↓ entregas chegam mais rápido</span></div>
+      <div class="kpi reveal"><b data-to="-23.9">−23,9%</b><span class="kl">Outer loop</span><span class="kd">↓ menos tempo entre o código pronto e a produção</span></div>
+      <div class="kpi reveal"><b data-to="59.9" data-plus="1">+59,9%</b><span class="kl">GMUDs por FTE</span><span class="kd">↑ mais mudanças em produção por pessoa</span></div>
+      <div class="kpi reveal"><b data-to="-44.2">−44,2%</b><span class="kl">Horas por BCP</span><span class="kd">↓ menos esforço por entrega</span></div>
+      <div class="kpi reveal"><b data-to="2.71" data-unit=" dias">2,71 dias</b><span class="kl">Tempo médio entre mudanças</span><span class="kd">uma nova mudança em produção a cada 2,7 dias</span></div>
+    </div>
+    <div class="demo reveal">
+      <div>
+        <p class="demo-t">A IA deixou de ser ferramenta de quem programa.</p>
+        <p class="demo-d">Qualquer pessoa da squad consulta o agente e sabe o que está acontecendo nas atividades do time.</p>
+      </div>
+      <ul class="roles" aria-label="Quem usa o agente na squad">
+        <li>Engenharia de processos</li><li>Design</li><li>Engenharia de software</li><li>Produto (PM)</li><li>Chapters</li>
+      </ul>
+    </div>
+    <p class="kpinote">Resultados de uma squad piloto, comparados ao período anterior ao laboratório. Ainda não representam toda a área: medir isso em escala é o objetivo da onda 6.</p>
   </div>
 </section>
 
@@ -559,6 +605,22 @@ function drawChart(){
 }
 const roC=new ResizeObserver(drawChart); roC.observe(boxC);
 projBox.addEventListener("change",drawChart);
+
+
+// ---------- contagem dos resultados do piloto ----------
+{
+const fmtBR=(v,dec)=>v.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const ioK=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return; ioK.unobserve(en.target);
+  const b=en.target.querySelector("b[data-to]"); if(!b||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const to=parseFloat(b.dataset.to), unit=b.dataset.unit, dec=unit?2:1, t0=performance.now();
+  const sign=v=>unit?"":(to<0?"−":"+");
+  const step=t=>{ const k=Math.min(1,(t-t0)/1200), e=1-Math.pow(1-k,3), v=Math.abs(to)*e;
+    b.textContent=sign()+fmtBR(v,dec)+(unit||"%"); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}),{threshold:.4});
+document.querySelectorAll(".kpi").forEach(k=>ioK.observe(k));
+}
 
 // ---------- trechos de vídeo em cada tópico ----------
 const dur = c => { const t=c.end-c.start, m=Math.floor(t/60), x=t%60; return m? `${m} min${x?` ${x} s`:""}` : `${x} s`; };
