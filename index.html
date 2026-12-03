@@ -242,6 +242,8 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .clipbox .vid>div,.clipbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .clipbox .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--night2);color:var(--soft);font-size:13px}
 .clipbox .meta b{color:var(--paper);font-weight:600}
+.clipbox .mr{display:inline-flex;gap:14px;align-items:center}
+.clipbox .ccpt{border:1px solid var(--accent)!important;border-radius:6px;padding:2px 8px!important}
 .clipbox .again{background:none;border:0;color:var(--accent);font:600 13px var(--text);cursor:pointer;padding:0}
 #numeros .clips,#papel .clips{margin-top:28px}
 #papel .clipbox .meta,#numeros .clipbox .meta{background:var(--night)}
@@ -719,19 +721,27 @@ function closeActive(){
   clearInterval(active.timer); try{ active.player.destroy(); }catch(_){}
   active.box.remove(); active.btn.setAttribute("aria-expanded","false"); active=null;
 }
-function legendaPt(pl, st){
-  if(Date.now()-st.last<1400) return; st.last=Date.now();
-  try{
-    if(st.n++===0) pl.loadModule("captions");
-    const cur=pl.getOption("captions","track")||{};
-    if((cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) || /^pt/.test(cur.languageCode||"")) return;
-    const list=pl.getOption("captions","tracklist")||[];
-    if(!list.length){ pl.loadModule("captions"); return; }
-    const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
-    if(/^pt/.test(base.languageCode)) pl.setOption("captions","track",{languageCode:base.languageCode});
-    else pl.setOption("captions","track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
-    pl.setOption("captions","fontSize",1);
-  }catch(_){}
+function capPt(pl, st){
+  // Liga a legenda e pede ao YouTube a tradução automática para o português.
+  // Tenta os dois nomes do módulo de legendas ("captions" e "cc": o Safari às vezes usa o segundo)
+  // e roda de novo a cada ~1,2 s, porque anúncios, troca de vídeo ou o carregamento lento desfazem a escolha.
+  if(Date.now()-st.last<1200) return; st.last=Date.now(); st.n++;
+  if(st.n%6===0) st.loaded={};
+  for(const mod of ["captions","cc"]){
+    try{
+      if(!st.loaded[mod]){ pl.loadModule(mod); st.loaded[mod]=true; }
+      const cur=pl.getOption(mod,"track")||{};
+      if((cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) || /^pt/.test(cur.languageCode||"")) return;
+      const list=pl.getOption(mod,"tracklist")||[];
+      if(!list.length) continue;
+      const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
+      if(/^pt/.test(base.languageCode)) pl.setOption(mod,"track",{languageCode:base.languageCode});
+      else if(st.n>=12 && !cur.languageCode) pl.setOption(mod,"track",{languageCode:base.languageCode}); // sem tradução: ao menos a legenda original
+      else pl.setOption(mod,"track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
+      try{ pl.setOption(mod,"fontSize",1); }catch(_){}
+      return;
+    }catch(_){}
+  }
 }
 async function openClip(btn){
   const k=btn.dataset.clip, c=CLIPS[k];
@@ -742,26 +752,28 @@ async function openClip(btn){
   const vid=document.createElement("div"); vid.className="vid";
   const slot=document.createElement("div"); vid.appendChild(slot);
   const meta=document.createElement("div"); meta.className="meta";
-  meta.innerHTML=`<span><b></b> · <span class="s"></span></span><span class="st">Carregando…</span>`;
+  meta.innerHTML=`<span><b></b> · <span class="s"></span></span><span class="mr"><button type="button" class="again ccpt" title="Ligar legenda em português">CC Português</button><span class="st">Carregando…</span></span>`;
   meta.querySelector("b").textContent=c.label; meta.querySelector(".s").textContent=c.src;
   box.append(vid,meta); holder.after(box);
+  meta.querySelector(".ccpt").addEventListener("click",()=>{ if(me.player){ st.last=0; st.n=0; st.loaded={}; capPt(me.player,st); } });
   btn.setAttribute("aria-expanded","true");
   const me={btn,box,player:null,timer:null}; active=me;
   await loadApi();
   if(active!==me) return;
-  const st={n:0,last:0}, status=meta.querySelector(".st");
+  const st={n:0,last:0,loaded:{}}, status=meta.querySelector(".st");
   const playAgain=()=>{ me.player.seekTo(c.start,true); me.player.playVideo(); };
   me.player=new YT.Player(slot,{width:"100%",height:"100%",videoId:c.id,
     playerVars:{start:c.start,end:c.end,autoplay:1,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:"pt",hl:"pt-BR"},
     events:{
       onStateChange:e=>{
-        if(e.data===1){ legendaPt(me.player,st); status.textContent="Legenda em português"; }
+        if(e.data===1){ capPt(me.player,st); status.textContent="Legenda em português"; }
         if(e.data===0){ status.innerHTML=""; const b=document.createElement("button"); b.className="again"; b.textContent="↺ Ver de novo"; b.onclick=playAgain; status.appendChild(b); }
       },
+      onApiChange:()=>{ st.last=0; capPt(me.player,st); },
       onError:e=>{ status.textContent=`O YouTube recusou este trecho (erro ${e.data}).`; }
     }});
   me.timer=setInterval(()=>{ try{
-    if(me.player.getPlayerState()===1){ legendaPt(me.player,st); if(me.player.getCurrentTime()>=c.end-0.2){ me.player.pauseVideo(); status.innerHTML=""; const b=document.createElement("button"); b.className="again"; b.textContent="↺ Ver de novo"; b.onclick=playAgain; status.appendChild(b); } }
+    if(me.player.getPlayerState()===1){ capPt(me.player,st); if(me.player.getCurrentTime()>=c.end-0.2){ me.player.pauseVideo(); status.innerHTML=""; const b=document.createElement("button"); b.className="again"; b.textContent="↺ Ver de novo"; b.onclick=playAgain; status.appendChild(b); } }
   }catch(_){} },400);
   box.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"nearest"});
 }

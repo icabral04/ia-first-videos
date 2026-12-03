@@ -55,6 +55,7 @@ body{background:var(--dark);color:var(--light);font:17px/1.5 Inter,Arial,sans-se
   <button id="prev" aria-label="Trecho anterior">◀ Anterior</button>
   <button id="pause" aria-label="Pausar ou continuar">❚❚ Pausar</button>
   <button id="next" aria-label="Próximo trecho">Próximo ▶</button>
+  <button id="ccpt" aria-label="Ligar legenda em português">CC Português</button>
   <div class="steps" id="steps" aria-hidden="true"></div>
   <span class="label" id="label">Pronto para começar</span>
 </div>
@@ -115,7 +116,7 @@ function play(){
   if(!ready){ err.textContent="O player do YouTube ainda não carregou. Verifique a conexão e tente de novo."; err.style.display="block"; return; }
   card.classList.add("hidden");
   $("keyTxt").textContent=s.key||""; $("key").classList.toggle("hidden",!s.key);
-  capTries=0;
+  capSt.n=0; capSt.last=0; capSt.loaded={};
   player.loadVideoById({videoId:s.id,startSeconds:s.start,endSeconds:s.end});
   // garantia extra: alguns vídeos ignoram endSeconds
   clearInterval(endWatch);
@@ -126,6 +127,7 @@ function fmt(t){ const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; re
 $("go").addEventListener("click",e=>{ e.stopPropagation(); go(0); });
 card.addEventListener("click",()=>{ if(inCard && idx>=0 && idx<SEQ.length){ clearTimeout(cardTimer); inCard=false; paused=false; $("pause").textContent="❚❚ Pausar"; play(); } });
 $("next").addEventListener("click",()=>go(idx+1));
+$("ccpt").addEventListener("click",()=>{ if(ready){ capSt.n=0; capSt.last=0; capSt.loaded={}; legendaPt(); } });
 $("prev").addEventListener("click",()=>go(Math.max(idx-1,-1)));
 $("pause").addEventListener("click",()=>{
   if(!ready||idx<0||idx>=SEQ.length) return;
@@ -143,24 +145,30 @@ document.addEventListener("keydown",e=>{
   else if(e.key===" " && idx>=0){ e.preventDefault(); $("pause").click(); }
 });
 
-let capTries=0, lastCap=0;
-function legendaPt(){
-  // liga a legenda e pede ao YouTube a tradução automática para o português.
-  // Roda de novo a cada 1,5 s durante o trecho, porque um anúncio ou a troca de vídeo desfaz a escolha.
-  if(Date.now()-lastCap<1400) return; lastCap=Date.now();
-  try{
-    if(capTries++===0) player.loadModule("captions");
-    const cur=player.getOption("captions","track")||{};
-    if(cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) return;
-    if(cur.languageCode && /^pt/.test(cur.languageCode)) return;
-    const list=player.getOption("captions","tracklist")||[];
-    if(!list.length){ player.loadModule("captions"); return; }
-    const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
-    if(/^pt/.test(base.languageCode)) player.setOption("captions","track",{languageCode:base.languageCode});
-    else player.setOption("captions","track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
-    player.setOption("captions","fontSize",1);
-  }catch(_){}
+function capPt(pl, st){
+  // Liga a legenda e pede ao YouTube a tradução automática para o português.
+  // Tenta os dois nomes do módulo de legendas ("captions" e "cc": o Safari às vezes usa o segundo)
+  // e roda de novo a cada ~1,2 s, porque anúncios, troca de vídeo ou o carregamento lento desfazem a escolha.
+  if(Date.now()-st.last<1200) return; st.last=Date.now(); st.n++;
+  if(st.n%6===0) st.loaded={};
+  for(const mod of ["captions","cc"]){
+    try{
+      if(!st.loaded[mod]){ pl.loadModule(mod); st.loaded[mod]=true; }
+      const cur=pl.getOption(mod,"track")||{};
+      if((cur.translationLanguage && /^pt/.test(cur.translationLanguage.languageCode)) || /^pt/.test(cur.languageCode||"")) return;
+      const list=pl.getOption(mod,"tracklist")||[];
+      if(!list.length) continue;
+      const base=list.find(t=>/^pt/.test(t.languageCode))||list.find(t=>t.kind!=="asr")||list[0];
+      if(/^pt/.test(base.languageCode)) pl.setOption(mod,"track",{languageCode:base.languageCode});
+      else if(st.n>=12 && !cur.languageCode) pl.setOption(mod,"track",{languageCode:base.languageCode}); // sem tradução: ao menos a legenda original
+      else pl.setOption(mod,"track",{languageCode:base.languageCode,translationLanguage:{languageCode:"pt",languageName:"Português"}});
+      try{ pl.setOption(mod,"fontSize",1); }catch(_){}
+      return;
+    }catch(_){}
+  }
 }
+const capSt={n:0,last:0,loaded:{}};
+function legendaPt(){ capPt(player,capSt); }
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("player",{
     width:"100%",height:"100%",
@@ -169,6 +177,7 @@ window.onYouTubeIframeAPIReady = () => {
       onReady:()=>{ ready=true; },
       onStateChange:e=>{ if(e.data===YT.PlayerState.PLAYING){ legendaPt(); }
         if(e.data===YT.PlayerState.ENDED && !inCard && idx>=0 && idx<SEQ.length){ clearInterval(endWatch); go(idx+1); } },
+      onApiChange:()=>{ capSt.last=0; legendaPt(); },
       onError:e=>{ err.textContent=`O YouTube recusou este trecho (erro ${e.data}). Use “Próximo” para seguir.`; err.style.display="block"; }
     }
   });
