@@ -205,6 +205,31 @@ nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 @media(max-width:800px){.demo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
 
+
+/* a curva mal começou */
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.wbtns button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #cfc8ba;background:transparent;color:var(--ink);font:600 15px var(--display);cursor:pointer}
+.wbtns button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--paper)}
+.wbig{display:flex;align-items:baseline;gap:14px;margin-top:28px}
+.wbig b{font:700 clamp(72px,9vw,128px)/.9 var(--display);color:var(--accent);letter-spacing:-.04em}
+.wbig span{font:600 20px var(--display);color:var(--ink)}
+.wtxt{margin-top:12px;font-size:18px;color:var(--body);max-width:44ch;min-height:3.2em}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1vw,12px);max-width:460px;width:100%;justify-self:center}
+.dots i{aspect-ratio:1;border-radius:50%;background:#d6cfc2;transition:background .35s,transform .35s}
+.dots i.on{background:var(--accent);transform:scale(1.06)}
+.dots i.on.net{background:var(--night)}
+.wfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.wf{border-top:3px solid var(--night);padding-top:16px}
+.wf b{display:block;font:700 clamp(30px,3vw,40px)/1 var(--display);color:var(--ink)}
+.wf span{display:block;margin-top:10px;color:var(--body);font-size:16px}
+.wclose{margin-top:44px;background:var(--night);border-radius:18px;padding:clamp(24px,3vw,36px)}
+.wclose p{font:600 clamp(22px,2.6vw,32px)/1.25 var(--display);color:var(--paper)}
+.wclose b{color:var(--accent)}
+.wnote{margin-top:16px;font-size:13px;color:#7a8291;max-width:90ch}
+.wnote a{color:#4A5568}
+@media(max-width:860px){.world{grid-template-columns:minmax(0,1fr)}.wfacts{grid-template-columns:minmax(0,1fr)}}
+
 /* clips */
 .clips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .clipbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:inherit;font:600 15px var(--display);cursor:pointer;text-align:left}
@@ -251,6 +276,7 @@ footer .fine{margin-top:28px;color:#7a8291}
     <a class="brand" href="#inicio"><i></i>AI First</a>
     <div class="links">
       <a href="#numeros">Números</a>
+      <a href="#curva">A curva</a>
       <a href="#linha">Linha do tempo</a>
       <a href="#futuro">Para onde vamos</a>
       <a href="#piloto">Nosso piloto</a>
@@ -293,6 +319,36 @@ footer .fine{margin-top:28px;color:#7a8291}
       <div class="stat"><b data-count="18" data-prefix="+">+18%</b><span>de vagas de engenharia de software nos EUA em um ano</span><small>Indeed, via Tech With Tim</small></div>
     </div>
     <div class="clips" data-clips="dados"></div>
+  </div>
+</section>
+
+<section class="band" id="curva" style="background:var(--paper2)">
+  <div class="wrap">
+    <p class="kicker">A curva mal começou</p>
+    <h2 class="reveal">Se o mundo fosse 100 pessoas, quase ninguém usaria IA a sério.</h2>
+    <div class="world">
+      <div class="world-l">
+        <p class="lead" style="margin-top:0">Escolha um grupo e veja o tamanho dele na população mundial de 8,1 bilhões de pessoas.</p>
+        <div class="wbtns" role="group" aria-label="Escolha o grupo">
+          <button type="button" data-n="74" aria-pressed="false">Estão na internet</button>
+          <button type="button" data-n="37" aria-pressed="false">Já experimentaram IA</button>
+          <button type="button" data-n="24" aria-pressed="true">Usam IA toda semana</button>
+          <button type="button" data-n="2" aria-pressed="false">Usam IA a sério</button>
+        </div>
+        <p class="wbig"><b id="wNum">24</b><span id="wOf">de cada 100</span></p>
+        <p class="wtxt" id="wTxt">usam IA toda semana: cerca de 1,9 bilhão de pessoas. Três em cada quatro ainda não usam.</p>
+      </div>
+      <div class="dots" id="dots" role="img" aria-label="Grade de 100 pontos representando a população mundial"></div>
+    </div>
+    <div class="wfacts">
+      <div class="wf reveal"><b>~2%</b><span>do mundo usa IA a sério: paga, programa ou usa cerca de uma hora por dia. Uns 199 milhões de pessoas.</span></div>
+      <div class="wf reveal"><b>&lt; 1%</b><span>programa com IA: entre 34 e 58 milhões de pessoas no mundo.</span></div>
+      <div class="wf reveal"><b>+ de 10 anos</b><span>para metade do mundo usar IA toda semana, no ritmo atual de 40 a 77 milhões de novos usuários por mês.</span></div>
+    </div>
+    <div class="wclose reveal">
+      <p>Quem trabalha com agentes hoje está entre os <b>primeiros 2% do mundo</b>.</p>
+    </div>
+    <p class="wnote">Fonte: <a href="https://travishellstrom.com/ai-adoption/">Travis Hellstrom, Global AI Adoption</a> (dez. 2026), com estimativas do autor a partir de dados das empresas e de pesquisas, e não contagens oficiais. Internet: ITU, <i>Facts and Figures 2025</i>. Medida mais conservadora: segundo a Microsoft, 18,8% das pessoas em idade de trabalhar usaram IA generativa no 2º trimestre de 2026.</p>
   </div>
 </section>
 
@@ -443,6 +499,7 @@ footer .fine{margin-top:28px;color:#7a8291}
       <li><a href="https://www.youtube.com/watch?v=djDt8J2_YVs">Boris Cherny, criador do Claude Code, no Computer History Museum, set. 2026</a></li>
       <li><a href="https://www.youtube.com/watch?v=eBUyTS7SzV4">Every company should have a Brain, Garry Tan (Y Combinator), AI Engineer, jul. 2026</a></li>
       <li><a href="https://www.youtube.com/watch?v=LCEmiRjPEtQ">Software Is Changing (Again), Andrej Karpathy, YC AI Startup School, jun. 2025</a></li>
+      <li><a href="https://travishellstrom.com/ai-adoption/">Travis Hellstrom, Global AI Adoption, dez. 2026</a> (estimativas do autor)</li>
       <li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, Q4 2026 capability update, nov. 2026</a></li>
       <li><a href="https://blog.google/technology/developers/dora-report-2025/">DORA 2025, State of AI-assisted Software Development</a></li>
       <li><a href="https://finance.yahoo.com/news/jpmorgan-engineers-efficiency-jumps-much-190410471.html">Reuters: JPMorgan engineers’ efficiency jumps as much as 20%</a></li>
@@ -620,6 +677,30 @@ const ioK=new IntersectionObserver(es=>es.forEach(en=>{
   requestAnimationFrame(step);
 }),{threshold:.4});
 document.querySelectorAll(".kpi").forEach(k=>ioK.observe(k));
+}
+
+
+// ---------- se o mundo fosse 100 pessoas ----------
+{
+const dotsEl=document.getElementById("dots"), num=document.getElementById("wNum"), txt=document.getElementById("wTxt");
+dotsEl.innerHTML=Array.from({length:100},()=>"<i></i>").join("");
+const dots=[...dotsEl.children];
+const TXT={
+  74:"estão na internet: cerca de 6 bilhões de pessoas. É até onde a IA ainda pode chegar.",
+  37:"já experimentaram IA ao menos uma vez: cerca de 3 bilhões de pessoas.",
+  24:"usam IA toda semana: cerca de 1,9 bilhão de pessoas. Três em cada quatro ainda não usam.",
+  2:"usam IA a sério: pagam, programam ou usam cerca de uma hora por dia. Uns 199 milhões de pessoas."
+};
+function show(n){
+  dots.forEach((d,i)=>{ d.classList.toggle("on",i<n); d.classList.toggle("net",n===74); });
+  num.textContent=n; txt.textContent=TXT[n];
+  dotsEl.setAttribute("aria-label",`${n} de 100 pontos destacados: ${TXT[n]}`);
+}
+document.querySelectorAll(".wbtns button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".wbtns button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  show(+b.dataset.n);
+}));
+show(24);
 }
 
 // ---------- trechos de vídeo em cada tópico ----------
